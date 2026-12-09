@@ -13,6 +13,9 @@ media content. These are separate from the Premiere Pro CEP panels.
   create and preview explainer-style Reels and motion graphics.
 - [VideoGraph Studio PRO](./videograph-studio/index.html) - arrange photos and
   video clips on a timeline, then export a video.
+- [VideoGraph Studio Premiere panel](./premiere-panel/README.md) - install the
+  VideoGraph editor inside Premiere Pro and export either an editable sequence
+  or a rendered video clip to the Premiere timeline.
 - [Original HTML-to-video ZIP](./convert-html-to-video.zip) - the supplied
   archive is included alongside its extracted `index.html`.
 
