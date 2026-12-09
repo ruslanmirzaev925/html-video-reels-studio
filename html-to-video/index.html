@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML → Видео</title>
+<meta name="description" content="HTML файлды видеого айлантуу: кодду чаптаңыз же компьютерден жүктөңүз, алдын ала көрүп, видео кылып сактаңыз.">
+<meta name="theme-color" content="#070b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b09;
+    --panel: #0d1512;
+    --panel2: #0a110e;
+    --edge: #1f2e26;
+    --text: #e7f0ea;
+    --mut: #93a89c;
+    --mint: #34d399;
+    --lime: #a3e635;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 500px at 10% -10%, rgba(52, 211, 153, .12), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(163, 230, 53, .07), transparent 60%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  .top { border-bottom: 1px solid var(--edge); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 700; font-size: 15px; }
+  .logo b { color: var(--mint); }
+  .top small { color: var(--mut); font-size: 13px; }
+
+  .hero { padding: 44px 0 8px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 14px; font-weight: 800; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--mint); }
+  .hero p { margin: 0; max-width: 700px; color: var(--mut); font-size: 17px; }
+
+  .step { background: linear-gradient(180deg, var(--panel), var(--panel2)); border: 1px solid var(--edge); border-radius: 18px; padding: 24px; margin: 28px 0; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #06251a; font-weight: 800; font-size: 15px; }
+  .step h2 { margin: 0; font-size: 22px; font-weight: 700; }
+  .lead { color: var(--mut); margin: 0 0 18px; font-size: 15px; }
+  .note { color: var(--mut); font-size: 14px; margin: 14px 0 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row.end { align-items: flex-end; }
+  .hint { color: var(--mut); font-size: 13px; }
+
+  .btn {
+    appearance: none; border: 1px solid var(--edge); background: #111b16; color: var(--text);
+    font: inherit; font-weight: 600; font-size: 14.5px; padding: 10px 16px; min-height: 44px;
+    border-radius: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; text-decoration: none; transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:hover { border-color: var(--mint); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--mint); border-color: var(--mint); color: #06251a; font-weight: 700; }
+  .btn.primary:hover { background: #5fe0b0; }
+  .btn.small { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .btn:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 2px solid var(--lime); outline-offset: 2px;
+  }
+
+  .drop { margin-top: 14px; }
+  .code-area {
+    display: block; width: 100%; min-height: 260px; resize: vertical; background: #060a08; color: #d5e6dc;
+    border: 1px solid var(--edge); border-radius: 12px; padding: 14px; font-family: var(--mono);
+    font-size: 13px; line-height: 1.6; tab-size: 2;
+  }
+  .drop.over .code-area { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(52, 211, 153, .2); }
+
+  label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--mut); font-weight: 600; }
+  select, input[type="text"] {
+    font: inherit; font-size: 14.5px; color: var(--text); background: #060a08; border: 1px solid var(--edge);
+    border-radius: 10px; padding: 9px 12px; min-height: 44px; max-width: 100%;
+  }
+  input[type="text"] { width: 100%; }
+
+  .msg { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 14px; border: 1px solid var(--edge); background: #0a110e; color: var(--mut); }
+  .msg.ok { border-color: rgba(52, 211, 153, .5); color: #8ff0c8; }
+  .msg.warn { border-color: rgba(251, 191, 36, .5); color: #fcd77a; }
+  .msg.err { border-color: rgba(248, 113, 113, .5); color: #fca5a5; }
+
+  details.ai { margin-top: 18px; border: 1px dashed var(--edge); border-radius: 12px; padding: 0 16px; }
+  details.ai[open] { padding-bottom: 16px; }
+  details.ai summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--lime); }
+  details.ai p { margin: 0 0 12px; color: var(--mut); font-size: 14px; }
+
+  .stage-outer { margin-top: 18px; }
+  .stage { position: relative; overflow: hidden; margin: 0 auto; background: #fff; outline: 1px solid var(--edge); }
+  .stage iframe { position: absolute; top: 0; left: 0; z-index: 1; border: 0; background: #fff; transform-origin: 0 0; display: block; }
+  .stage video.head { position: absolute; z-index: 2; object-fit: cover; background: #000; display: block; }
+  .stage.head-full { background: #000; }
+  .stage.head-full iframe { background: transparent; }
+  .stage.head-full video.head { z-index: 0; }
+  .head-panel { margin-top: 18px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--mut); cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--mint); }
+  input[type="range"] { width: 170px; max-width: 100%; min-height: 44px; accent-color: var(--mint); }
+  input[type="color"] { width: 64px; min-height: 44px; padding: 4px; background: #060a08; border: 1px solid var(--edge); border-radius: 10px; cursor: pointer; }
+  .code-area.small { min-height: 110px; font-family: var(--sans); font-size: 14.5px; }
+
+  .grid2 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { border: 1px solid var(--edge); border-radius: 14px; padding: 20px; background: #0a110e; min-width: 0; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .card p { margin: 0 0 14px; color: var(--mut); font-size: 14px; }
+  .steps { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .steps li { margin-bottom: 6px; }
+
+  .cmd { border: 1px solid var(--edge); border-radius: 12px; background: #060a08; margin: 8px 0 14px; overflow: hidden; }
+  .cmd-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--edge); font-size: 12.5px; color: var(--mut); }
+  .cmd pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #d5e6dc; white-space: pre; }
+  .cmd pre.wrap-text { white-space: pre-wrap; word-break: break-word; }
+
+  video.result { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--edge); background: #000; margin: 14px 0; }
+
+  footer { color: var(--mut); font-size: 13px; padding: 8px 0 40px; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); background: #0d1512; color: var(--lime);
+    border: 1px solid var(--mint); border-radius: 10px; padding: 10px 16px; font-size: 14px; opacity: 0;
+    pointer-events: none; transition: opacity .2s, transform .2s; z-index: 10;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 560px) {
+    .step { padding: 18px; }
+    .top small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="logo"><b>HTML</b> → Видео</span>
+    <small>Файлыңыз эч жакка жөнөтүлбөйт</small>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>HTML файлды <span>видеого</span> айлантуу</h1>
+    <p>Кодду чаптаңыз, компьютерден жүктөңүз же даяр motion graphics шаблонун тандаңыз. Алдын ала көрүү ошондон кийин гана чыгат. Үстүнө talking head (веб-камера же даяр видео) кошуп, видео кылып сактайсыз.</p>
+  </section>
+
+  <!-- 1. Код -->
+  <section class="step" aria-labelledby="h-code">
+    <div class="step-head"><span class="num">1</span><h2 id="h-code">HTML кодун киргизиңиз</h2></div>
+    <p class="lead">Файлды компьютерден жүктөңүз же кодду төмөнкү талаага чаптаңыз.</p>
+
+    <div class="row">
+      <button type="button" class="btn" id="btnPick">📂 Компьютерден HTML жүктөө</button>
+      <button type="button" class="btn" id="btnSample">Мисал коюу</button>
+      <button type="button" class="btn" id="btnClear">Тазалоо</button>
+      <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+    </div>
+
+    <div class="drop" id="drop">
+      <label for="code" class="hint">HTML коду</label>
+      <textarea id="code" class="code-area" spellcheck="false" placeholder="HTML кодун ушул жерге жазыңыз же чаптаңыз. Файлды ушул жерге сүйрөп таштасаңыз да болот."></textarea>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="btn primary" id="btnShow">▶ Көрсөтүү</button>
+      <span class="hint">же Ctrl + Enter</span>
+    </div>
+    <p class="msg" id="inputMsg" role="status" hidden></p>
+
+    <details class="ai" open>
+      <summary>Даяр motion graphics: титр, аталыш, тизме</summary>
+      <p>Шаблонду тандап, текстин жазыңыз. Фону тунук, ошондуктан talking head видеонун үстүнө коюуга ылайыктуу.</p>
+      <div class="row end">
+        <label class="f" for="mgKind">Шаблон
+          <select id="mgKind">
+            <option value="lower" selected>Титр: аты-жөнү жана кызматы</option>
+            <option value="title">Аталыш</option>
+            <option value="list">Тизме: пункттар биринин артынан бири</option>
+          </select>
+        </label>
+        <label class="f" for="mgColor">Түсү
+          <input type="color" id="mgColor" value="#34d399">
+        </label>
+      </div>
+      <label class="f" for="mgText" style="margin-top:12px">Тексти (ар бир сапка өзүнчө жазыңыз)
+        <textarea id="mgText" class="code-area small" rows="4" spellcheck="false"></textarea>
+      </label>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn" id="btnMg">Графиканы коюу</button>
+      </div>
+    </details>
+
+    <details class="ai">
+      <summary>HTML кодуңуз жокпу? AI үчүн промт даярдаңыз</summary>
+      <p>Каалаган анимацияңызды сүрөттөп жазыңыз. Даяр промтту ChatGPT, Claude же башка AI чатка чаптаңыз, ал берген HTML кодун жогорку талаага коюңуз. Бул барак өзү промттон видео жасабайт.</p>
+      <label class="f" for="idea">Идея
+        <input type="text" id="idea" placeholder="Мисалы: логотип акырын пайда болуп, астынан ураан чыккан кыска заставка">
+      </label>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn" id="btnPrompt">Промт түзүү</button>
+      </div>
+      <p class="msg" id="promptMsg" role="status" hidden></p>
+      <div class="cmd" id="promptWrap" hidden>
+        <div class="cmd-bar"><span>Даяр промт (англисче, AI жакшыраак түшүнөт)</span><button type="button" class="btn small" data-copy="promptOut">Көчүрүү</button></div>
+        <pre class="wrap-text" id="promptOut"></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. Алдын ала көрүү -->
+  <section class="step" id="previewSection" aria-labelledby="h-preview" hidden>
+    <div class="step-head"><span class="num">2</span><h2 id="h-preview">Алдын ала көрүү</h2></div>
+    <div class="row end">
+      <label class="f" for="sizeSel">Өлчөмү
+        <select id="sizeSel">
+          <option value="1920x1080" selected>1920 × 1080 (туурасынан)</option>
+          <option value="1280x720">1280 × 720</option>
+          <option value="1080x1920">1080 × 1920 (тик)</option>
+          <option value="1080x1080">1080 × 1080 (чарчы)</option>
+        </select>
+      </label>
+      <button type="button" class="btn" id="btnReplay">↻ Башынан ойнотуу</button>
+      <span class="hint" id="sizeInfo"></span>
+    </div>
+    <div class="stage-outer" id="stageOuter">
+      <div class="stage" id="stage"><video class="head" id="head" playsinline muted hidden></video></div>
+    </div>
+    <p class="note">Барактын сүрөттөрү же стилдери өзүнчө файлдарда турса, алар бул жерде көрүнбөйт. Андай учурда төмөнкү командалык сап ыкмасын колдонуңуз.</p>
+
+    <div class="card head-panel">
+      <h3>Talking head: сүйлөгөн адамдын видеосу</h3>
+      <p>Веб-камераңызды күйгүзүңүз же даяр видеону компьютерден тандаңыз. Ал графика менен бирге көрүнүп, браузерде жазганда үнү менен кошо видеого түшөт.</p>
+      <div class="row">
+        <button type="button" class="btn" id="btnCam">📷 Веб-камераны күйгүзүү</button>
+        <button type="button" class="btn" id="btnHeadFile">📂 Видео файлды тандоо</button>
+        <button type="button" class="btn" id="btnHeadOff" disabled>✕ Алып салуу</button>
+        <input type="file" id="headFile" accept="video/*" hidden>
+      </div>
+      <p class="msg" id="headMsg" role="status" hidden></p>
+      <div id="headOpts" hidden>
+        <div class="row end" style="margin-top:14px">
+          <label class="f" for="headShape">Көрүнүшү
+            <select id="headShape">
+              <option value="circle" selected>Тегерек</option>
+              <option value="rect">Тик бурчтук</option>
+              <option value="strip">Оң жактагы тилке</option>
+              <option value="full">Толук экран, графика үстүндө</option>
+            </select>
+          </label>
+          <label class="f" for="headCorner" id="headCornerWrap">Орду
+            <select id="headCorner">
+              <option value="br" selected>Оң жакта, ылдыйда</option>
+              <option value="bl">Сол жакта, ылдыйда</option>
+              <option value="tr">Оң жакта, жогоруда</option>
+              <option value="tl">Сол жакта, жогоруда</option>
+            </select>
+          </label>
+          <label class="f" for="headSize" id="headSizeWrap">Өлчөмү
+            <input type="range" id="headSize" min="15" max="60" value="32">
+          </label>
+          <label class="check"><input type="checkbox" id="headMirror"> Күзгүдөй көрсөтүү</label>
+        </div>
+        <p class="note">«Толук экран» көрүнүшүндө графиканын фону тунук болушу керек. Даяр шаблондор ушундай жасалган.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Видео -->
+  <section class="step" id="exportSection" aria-labelledby="h-export" hidden>
+    <div class="step-head"><span class="num">3</span><h2 id="h-export">Видео кылып сактоо</h2></div>
+    <div class="row end" style="margin-bottom:18px">
+      <label class="f" for="durSel">Узактыгы
+        <select id="durSel">
+          <option value="5">5 секунд</option>
+          <option value="10" selected>10 секунд</option>
+          <option value="15">15 секунд</option>
+          <option value="30">30 секунд</option>
+          <option value="60">60 секунд</option>
+          <option value="120">2 мүнөт</option>
+          <option value="300">5 мүнөт</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Браузерде жазуу</h3>
+        <p>Баскычты баскандан кийин браузер экранды бөлүшүүгө уруксат сурайт. Ушул өтмөктү тандаңыз. Chrome жана Edge браузерлеринде видеого алдын ала көрүү терезеси гана түшөт, башка браузерлерде тандалган экран толугу менен жазылат.</p>
+        <div class="row end">
+          <label class="f" for="fmtSel">Формат
+            <select id="fmtSel"></select>
+          </label>
+          <button type="button" class="btn primary" id="btnRec">⏺ Жазууну баштоо</button>
+          <button type="button" class="btn" id="btnStop" disabled>⏹ Токтотуу</button>
+        </div>
+        <p class="msg" id="recMsg" role="status" hidden></p>
+        <div id="resultWrap" hidden>
+          <video class="result" id="resultVideo" controls playsinline></video>
+          <a class="btn primary" id="resultLink" href="#" download="video.webm">⬇ Видеону жүктөп алуу</a>
+        </div>
+        <p class="note">Видеонун сапаты экрандагы өлчөмгө жараша болот. Так 1920 × 1080 керек болсо, командалык сапты колдонуңуз.</p>
+      </div>
+
+      <div class="card">
+        <h3>Командалык сап аркылуу</h3>
+        <p>Так өлчөмдөгү видео керек болсо же барактын сүрөттөрү, стилдери өзүнчө файлдарда турса, ушул ыкма ылайыктуу. Компьютерде Node.js орнотулган болушу керек. Бул ыкма HTML графиканы гана жазат, talking head кошулбайт.</p>
+        <ol class="steps">
+          <li>record.js файлын жүктөп, HTML файлыңыз турган папкага салыңыз.
+            <div class="row" style="margin:8px 0 14px">
+              <button type="button" class="btn small" id="btnScript">⬇ record.js жүктөө</button>
+              <button type="button" class="btn small" id="btnSaveHtml">⬇ Кодду HTML файл кылып сактоо</button>
+            </div>
+          </li>
+          <li>Ошол папкада терминалды ачып, керектүү куралдарды бир жолу орнотуңуз:
+            <div class="cmd">
+              <div class="cmd-bar"><span>Орнотуу</span><button type="button" class="btn small" data-copy="cmdInstall">Көчүрүү</button></div>
+              <pre id="cmdInstall">npm install playwright
+npx playwright install chromium</pre>
+            </div>
+          </li>
+          <li>Видеону жазыңыз. Натыйжасы video.webm деген файл болот:
+            <div class="cmd">
+              <div class="cmd-bar"><span>Жазуу</span><button type="button" class="btn small" data-copy="cmdRecord">Көчүрүү</button></div>
+              <pre id="cmdRecord"></pre>
+            </div>
+          </li>
+          <li>MP4 керек болсо, ffmpeg менен айлантыңыз:
+            <div class="cmd">
+              <div class="cmd-bar"><span>MP4</span><button type="button" class="btn small" data-copy="cmdMp4">Көчүрүү</button></div>
+              <pre id="cmdMp4">ffmpeg -i video.webm -c:v libx264 -pix_fmt yuv420p -crf 18 video.mp4</pre>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>Баары браузердин ичинде иштейт: кодуңуз да, видеоңуз да эч кайсы серверге жөнөтүлбөйт.</footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    btnPick: $('btnPick'), btnSample: $('btnSample'), btnClear: $('btnClear'), fileInput: $('fileInput'),
+    drop: $('drop'), code: $('code'), btnShow: $('btnShow'), inputMsg: $('inputMsg'),
+    idea: $('idea'), btnPrompt: $('btnPrompt'), promptMsg: $('promptMsg'), promptWrap: $('promptWrap'), promptOut: $('promptOut'),
+    previewSection: $('previewSection'), sizeSel: $('sizeSel'), btnReplay: $('btnReplay'), sizeInfo: $('sizeInfo'),
+    stageOuter: $('stageOuter'), stage: $('stage'),
+    exportSection: $('exportSection'), durSel: $('durSel'), fmtSel: $('fmtSel'),
+    btnRec: $('btnRec'), btnStop: $('btnStop'), recMsg: $('recMsg'),
+    resultWrap: $('resultWrap'), resultVideo: $('resultVideo'), resultLink: $('resultLink'),
+    btnScript: $('btnScript'), btnSaveHtml: $('btnSaveHtml'), cmdRecord: $('cmdRecord'), toast: $('toast'),
+    mgKind: $('mgKind'), mgColor: $('mgColor'), mgText: $('mgText'), btnMg: $('btnMg'),
+    head: $('head'), btnCam: $('btnCam'), btnHeadFile: $('btnHeadFile'), btnHeadOff: $('btnHeadOff'),
+    headFile: $('headFile'), headMsg: $('headMsg'), headOpts: $('headOpts'), headShape: $('headShape'),
+    headCorner: $('headCorner'), headCornerWrap: $('headCornerWrap'), headSize: $('headSize'),
+    headSizeWrap: $('headSizeWrap'), headMirror: $('headMirror')
+  };
+
+  var state = {
+    html: '', fileName: '', recording: false, recorder: null, stream: null,
+    chunks: [], timer: null, startedAt: 0, videoUrl: '', lastGenerated: ''
+  };
+
+  /* ---------- текст булактары ---------- */
+  var SAMPLE = [
+    '<!DOCTYPE html>',
+    '<html lang="ky">',
+    '<head>',
+    '<meta charset="UTF-8">',
+    '<title>Мисал</title>',
+    '<style>',
+    '  html, body { height: 100%; margin: 0; }',
+    '  body { position: relative; display: grid; place-items: center; background: #0b1410; color: #eafff4; font-family: system-ui, sans-serif; overflow: hidden; }',
+    '  .ring { position: absolute; inset: 0; margin: auto; width: 60vmin; height: 60vmin; border-radius: 50%; border: 1.2vmin solid #34d399; border-top-color: transparent; animation: spin 3s linear infinite; }',
+    '  .box { position: relative; text-align: center; }',
+    '  h1 { font-size: 9vmin; margin: 0; animation: rise 1.2s ease-out both; }',
+    '  p { font-size: 3.2vmin; color: #a3e635; margin: 2vmin 0 0; animation: rise 1.2s .5s ease-out both; }',
+    '  @keyframes spin { to { transform: rotate(360deg); } }',
+    '  @keyframes rise { from { opacity: 0; transform: translateY(6vmin); } to { opacity: 1; transform: none; } }',
+    '</style>',
+    '</head>',
+    '<body>',
+    '  <div class="ring"></div>',
+    '  <div class="box"><h1>Салам!</h1><p>HTML → видео</p></div>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  var RECORD_JS = [
+    "// record.js: HTML файлды видеого жазат (Playwright)",
+    "// Колдонуу: node record.js файл.html [секунд] [туурасы] [бийиктиги] [чыгуучу файл]",
+    "const fs = require('fs');",
+    "const os = require('os');",
+    "const path = require('path');",
+    "const { pathToFileURL } = require('url');",
+    "const { chromium } = require('playwright');",
+    "",
+    "const input = process.argv[2] || 'index.html';",
+    "const seconds = Number(process.argv[3]) || 10;",
+    "const width = Number(process.argv[4]) || 1920;",
+    "const height = Number(process.argv[5]) || 1080;",
+    "const output = process.argv[6] || 'video.webm';",
+    "",
+    "async function main() {",
+    "  let url = input;",
+    "  if (!input.startsWith('http://') && !input.startsWith('https://')) {",
+    "    const file = path.resolve(input);",
+    "    if (!fs.existsSync(file)) throw new Error('Файл табылган жок: ' + file);",
+    "    url = pathToFileURL(file).href;",
+    "  }",
+    "  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'html-video-'));",
+    "  const browser = await chromium.launch();",
+    "  try {",
+    "    const context = await browser.newContext({",
+    "      viewport: { width, height },",
+    "      recordVideo: { dir: tmp, size: { width, height } }",
+    "    });",
+    "    const page = await context.newPage();",
+    "    await page.goto(url, { waitUntil: 'load' });",
+    "    await page.waitForTimeout(seconds * 1000);",
+    "    const videoPath = await page.video().path();",
+    "    await context.close();",
+    "    fs.copyFileSync(videoPath, output);",
+    "  } finally {",
+    "    await browser.close();",
+    "    fs.rmSync(tmp, { recursive: true, force: true });",
+    "  }",
+    "  console.log('Даяр: ' + path.resolve(output));",
+    "}",
+    "",
+    "main().catch((err) => {",
+    "  console.error(err.message || err);",
+    "  process.exit(1);",
+    "});",
+    ""
+  ].join('\n');
+
+  /* ---------- жардамчы функциялар ---------- */
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+    el.hidden = !text;
+  }
+
+  var toastTimer = null;
+  function toast(text) {
+    els.toast.textContent = text;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 1800);
+  }
+
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  function formatSize(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' КБ';
+    return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' МБ';
+  }
+
+  function download(content, name, type) {
+    var blob = content instanceof Blob ? content : new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function getSize() {
+    var parts = els.sizeSel.value.split('x');
+    return { w: parseInt(parts[0], 10) || 1920, h: parseInt(parts[1], 10) || 1080 };
+  }
+  function getDur() { return parseInt(els.durSel.value, 10) || 10; }
+  function getFileName() { return (state.fileName || 'index.html').replace(/"/g, ''); }
+
+  /* ---------- 1. код киргизүү ---------- */
+  function loadFile(file) {
+    if (!file) return;
+    if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') {
+      setMsg(els.inputMsg, 'Бул HTML файл эмес окшойт. .html же .htm файлын тандаңыз.', 'warn');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setMsg(els.inputMsg, 'Файл өтө чоң (5 МБ ашык).', 'warn');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      els.code.value = String(reader.result || '');
+      state.fileName = file.name;
+      showPreview();
+      setMsg(els.inputMsg, 'Жүктөлдү: ' + file.name + ' (' + formatSize(file.size) + ')', 'ok');
+    };
+    reader.onerror = function () {
+      setMsg(els.inputMsg, 'Файлды окуу мүмкүн болгон жок.', 'err');
+    };
+    reader.readAsText(file);
+  }
+
+  els.btnPick.addEventListener('click', function () { els.fileInput.click(); });
+  els.fileInput.addEventListener('change', function () {
+    loadFile(els.fileInput.files && els.fileInput.files[0]);
+    els.fileInput.value = '';
+  });
+
+  els.drop.addEventListener('dragover', function (e) { e.preventDefault(); els.drop.classList.add('over'); });
+  els.drop.addEventListener('dragleave', function () { els.drop.classList.remove('over'); });
+  els.drop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    els.drop.classList.remove('over');
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadFile(file);
+  });
+
+  els.btnSample.addEventListener('click', function () {
+    els.code.value = SAMPLE;
+    state.fileName = '';
+    showPreview();
+    setMsg(els.inputMsg, 'Мисал код коюлду.', 'ok');
+  });
+
+  els.btnClear.addEventListener('click', function () {
+    if (state.recording) stopRecording();
+    els.code.value = '';
+    state.html = '';
+    state.fileName = '';
+    var oldFrame = els.stage.querySelector('iframe');
+    if (oldFrame) oldFrame.remove();
+    stopHead();
+    els.previewSection.hidden = true;
+    els.exportSection.hidden = true;
+    setMsg(els.inputMsg, '', '');
+    els.code.focus();
+  });
+
+  els.btnShow.addEventListener('click', function () {
+    if (showPreview()) setMsg(els.inputMsg, '', '');
+  });
+  els.code.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (showPreview()) setMsg(els.inputMsg, '', '');
+    }
+  });
+
+  /* ---------- AI үчүн промт ---------- */
+  els.btnPrompt.addEventListener('click', function () {
+    var idea = els.idea.value.trim();
+    if (!idea) {
+      setMsg(els.promptMsg, 'Адегенде идеяңызды жазыңыз.', 'warn');
+      els.promptWrap.hidden = true;
+      return;
+    }
+    setMsg(els.promptMsg, '', '');
+    var size = getSize();
+    els.promptOut.textContent = [
+      'Create ONE self-contained HTML file (inline CSS and JavaScript, no external files, no build step).',
+      'It is an animation that will be screen-recorded as a video.',
+      '',
+      'Idea: ' + idea,
+      '',
+      'Requirements:',
+      '- Designed for a ' + size.w + 'x' + size.h + ' px viewport, fills the whole viewport, no scrollbars.',
+      '- The animation starts automatically on page load and lasts about ' + getDur() + ' seconds.',
+      '- No user interaction: no buttons, no hover effects.',
+      '- Use only system fonts or fonts loaded from a public CDN.',
+      '- Keep all visible text in the same language as the idea above.',
+      '- Reply with the complete HTML code only, in a single code block.'
+    ].join('\n');
+    els.promptWrap.hidden = false;
+  });
+
+  /* ---------- 2. алдын ала көрүү ---------- */
+  function mountFrame() {
+    var old = els.stage.querySelector('iframe');
+    var frame = document.createElement('iframe');
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.setAttribute('title', 'Алдын ала көрүү');
+    frame.srcdoc = state.html;
+    if (old) old.replaceWith(frame); else els.stage.appendChild(frame);
+    fitStage();
+  }
+
+  function fitStage() {
+    var size = getSize();
+    var availW = els.stageOuter.clientWidth;
+    if (!availW) return;
+    var maxH = Math.max(220, window.innerHeight - 160);
+    var scale = Math.min(availW / size.w, maxH / size.h, 1);
+    els.stage.style.width = Math.floor(size.w * scale) + 'px';
+    els.stage.style.height = Math.floor(size.h * scale) + 'px';
+    var frame = els.stage.querySelector('iframe');
+    if (frame) {
+      frame.style.width = size.w + 'px';
+      frame.style.height = size.h + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    els.sizeInfo.textContent = 'Экранда ' + Math.round(scale * 100) + '% кичирейтилип көрсөтүлүүдө';
+  }
+
+  function updateCommands() {
+    var size = getSize();
+    els.cmdRecord.textContent = 'node record.js "' + getFileName() + '" ' + getDur() + ' ' + size.w + ' ' + size.h;
+  }
+
+  function showPreview() {
+    if (state.recording) return false;
+    var code = els.code.value;
+    if (!code.trim()) {
+      setMsg(els.inputMsg, 'Адегенде HTML кодун жазыңыз же файл жүктөңүз.', 'warn');
+      return false;
+    }
+    state.html = code;
+    var firstTime = els.previewSection.hidden;
+    els.previewSection.hidden = false;
+    els.exportSection.hidden = false;
+    mountFrame();
+    updateCommands();
+    if (firstTime) els.previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+
+  els.sizeSel.addEventListener('change', function () { fitStage(); updateCommands(); updateHeadUi(); });
+  els.durSel.addEventListener('change', updateCommands);
+  els.btnReplay.addEventListener('click', function () { if (state.html && !state.recording) mountFrame(); });
+  window.addEventListener('resize', function () {
+    if (!els.previewSection.hidden && !state.recording) fitStage();
+  });
+
+  /* ---------- даяр motion graphics ---------- */
+  var MG_DEFAULTS = {
+    lower: 'Аты-жөнүңүз\nКызматыңыз же темаңыз',
+    title: 'Бүгүнкү тема\nКыскача түшүндүрмө',
+    list: 'Негизги ойлор\nБиринчи кеңеш\nЭкинчи кеңеш\nҮчүнчү кеңеш'
+  };
+
+  function noop() {}
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function textOn(hex) {
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return '#08110d';
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#08110d' : '#ffffff';
+  }
+
+  function buildGraphic(kind, lines, color) {
+    var css = [
+      'html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }',
+      'body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }',
+      '.plate { background: rgba(8, 14, 11, .88); color: #fff; }',
+      '.accent { background: ' + color + '; color: ' + textOn(color) + '; }',
+      '@keyframes slide { from { opacity: 0; transform: translateX(-12vmin); } to { opacity: 1; transform: none; } }',
+      '@keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }',
+      '@keyframes rise { from { opacity: 0; transform: translateY(3vmin); } to { opacity: 1; transform: none; } }',
+      '@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }',
+      '@keyframes widen { from { transform: scaleX(0); } to { transform: scaleX(1); } }'
+    ];
+    var body = [];
+
+    if (kind === 'title') {
+      css.push(
+        '.title { position: absolute; left: 0; right: 0; top: 8vh; padding: 0 6vw; text-align: center; }',
+        '.title h1 { display: inline-block; margin: 0; font-size: 7.5vmin; font-weight: 800; line-height: 1.2; padding: 1.6vmin 3.4vmin; border-radius: 1.4vmin; animation: pop .7s cubic-bezier(.2, .9, .3, 1.2) both; }',
+        '.title .line { width: 22vmin; height: .9vmin; margin: 1.6vmin auto 0; border-radius: 1vmin; background: ' + color + '; animation: widen .6s .35s ease-out both; }',
+        '.title p { display: inline-block; margin: 1.6vmin 0 0; font-size: 3.4vmin; font-weight: 600; padding: .8vmin 2.4vmin; border-radius: 1vmin; animation: rise .6s .55s ease-out both; }'
+      );
+      body.push('<div class="title">');
+      body.push('  <div><h1 class="plate">' + escapeHtml(lines[0]) + '</h1></div>');
+      body.push('  <div class="line"></div>');
+      if (lines[1]) body.push('  <div><p class="accent">' + escapeHtml(lines[1]) + '</p></div>');
+      body.push('</div>');
+    } else if (kind === 'list') {
+      css.push(
+        '.list { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); max-width: 56vw; }',
+        '.list h2 { display: inline-block; margin: 0 0 1vmin; font-size: 4.6vmin; font-weight: 800; padding: 1vmin 2.4vmin; border-radius: 1vmin; animation: slide .6s ease-out both; }',
+        '.list ul { list-style: none; margin: 0; padding: 0; }',
+        '.list li { display: flex; align-items: center; gap: 1.6vmin; width: fit-content; margin-top: 1.4vmin; font-size: 3.6vmin; font-weight: 600; padding: 1.1vmin 2.4vmin; border-radius: 1vmin; animation: slide .6s ease-out both; }',
+        '.list li::before { content: ""; flex: none; width: 1.4vmin; height: 1.4vmin; border-radius: 50%; background: ' + color + '; }'
+      );
+      body.push('<div class="list">');
+      body.push('  <div><h2 class="accent">' + escapeHtml(lines[0]) + '</h2></div>');
+      body.push('  <ul>');
+      lines.slice(1, 7).forEach(function (text, i) {
+        body.push('    <li class="plate" style="animation-delay: ' + (1 + i * 1.2).toFixed(1) + 's">' + escapeHtml(text) + '</li>');
+      });
+      body.push('  </ul>');
+      body.push('</div>');
+    } else {
+      css.push(
+        '.lt { position: absolute; left: 5vw; bottom: 9vh; display: flex; align-items: stretch; gap: 2vmin; max-width: 80vw; }',
+        '.lt .bar { flex: none; width: 1.2vmin; border-radius: .6vmin; background: ' + color + '; transform-origin: bottom; animation: grow .5s ease-out both; }',
+        '.lt span { display: inline-block; animation: slide .7s cubic-bezier(.2, .8, .2, 1) both; }',
+        '.lt .name { font-size: 5.2vmin; font-weight: 800; line-height: 1.2; padding: 1.2vmin 2.6vmin; border-radius: 1vmin; animation-delay: .15s; }',
+        '.lt .role { margin-top: .8vmin; font-size: 2.9vmin; font-weight: 600; padding: .7vmin 2.6vmin; border-radius: 1vmin; animation-delay: .4s; }'
+      );
+      body.push('<div class="lt">');
+      body.push('  <div class="bar"></div>');
+      body.push('  <div>');
+      body.push('    <div><span class="name plate">' + escapeHtml(lines[0]) + '</span></div>');
+      if (lines[1]) body.push('    <div><span class="role accent">' + escapeHtml(lines[1]) + '</span></div>');
+      body.push('  </div>');
+      body.push('</div>');
+    }
+
+    return [
+      '<!DOCTYPE html>',
+      '<html lang="ky">',
+      '<head>',
+      '<meta charset="UTF-8">',
+      '<title>Motion graphics</title>',
+      '<style>',
+      '  ' + css.join('\n  '),
+      '</style>',
+      '</head>',
+      '<body>',
+      '  ' + body.join('\n  '),
+      '</body>',
+      '</html>'
+    ].join('\n');
+  }
+
+  els.mgText.value = MG_DEFAULTS.lower;
+  els.mgKind.addEventListener('change', function () {
+    var current = els.mgText.value.trim();
+    var isDefault = !current || Object.keys(MG_DEFAULTS).some(function (k) { return MG_DEFAULTS[k] === current; });
+    if (isDefault) els.mgText.value = MG_DEFAULTS[els.mgKind.value] || '';
+  });
+
+  els.btnMg.addEventListener('click', function () {
+    if (state.recording) return;
+    var kind = els.mgKind.value;
+    var lines = els.mgText.value.split('\n').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (!lines.length) lines = MG_DEFAULTS[kind].split('\n');
+    var color = /^#[0-9a-f]{6}$/i.test(els.mgColor.value) ? els.mgColor.value : '#34d399';
+    var existing = els.code.value;
+    if (existing.trim() && existing !== state.lastGenerated && existing !== SAMPLE) {
+      if (!window.confirm('Талаадагы код алмаштырылат. Улантасызбы?')) return;
+    }
+    var html = buildGraphic(kind, lines, color);
+    els.code.value = html;
+    state.lastGenerated = html;
+    state.fileName = '';
+    showPreview();
+    setMsg(els.inputMsg, 'Графика коюлду. Текстин өзгөртүп, баскычты кайра бассаңыз жаңырат.', 'ok');
+  });
+
+  /* ---------- talking head ---------- */
+  var head = { type: 'none', cam: null, url: '', name: '', micOk: false };
+  var audio = { ctx: null, node: null, dest: null };
+
+  function formatTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function setFileDurOption(sec) {
+    var opt = els.durSel.querySelector('option[data-file]');
+    if (!opt) {
+      opt = document.createElement('option');
+      opt.setAttribute('data-file', '1');
+      els.durSel.appendChild(opt);
+    }
+    opt.value = String(sec);
+    opt.textContent = 'Видеонун узундугу (' + formatTime(sec) + ')';
+    opt.selected = true;
+    updateCommands();
+  }
+
+  function removeFileDurOption() {
+    var opt = els.durSel.querySelector('option[data-file]');
+    if (!opt) return;
+    var wasSelected = opt.selected;
+    opt.remove();
+    if (wasSelected) els.durSel.value = '10';
+    updateCommands();
+  }
+
+  function ensureAudioGraph() {
+    if (audio.ctx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      var ctx = new AC();
+      var node = ctx.createMediaElementSource(els.head);
+      var dest = ctx.createMediaStreamDestination();
+      node.connect(dest);
+      node.connect(ctx.destination);
+      audio.ctx = ctx;
+      audio.node = node;
+      audio.dest = dest;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function layoutHead() {
+    var size = getSize();
+    var W = size.w, H = size.h, m = Math.min(W, H);
+    var shape = els.headShape.value;
+    var corner = els.headCorner.value;
+    var pct = parseInt(els.headSize.value, 10) || 32;
+    var s = els.head.style;
+    s.left = 'auto';
+    s.right = 'auto';
+    s.top = 'auto';
+    s.bottom = 'auto';
+    s.borderRadius = '0';
+    s.boxShadow = 'none';
+    s.transform = els.headMirror.checked ? 'scaleX(-1)' : 'none';
+    if (shape === 'full') {
+      s.left = '0';
+      s.top = '0';
+      s.width = '100%';
+      s.height = '100%';
+      return;
+    }
+    if (shape === 'strip') {
+      s.right = '0';
+      s.top = '0';
+      s.width = pct + '%';
+      s.height = '100%';
+      return;
+    }
+    var w = (shape === 'circle' ? m : W) * pct / 100;
+    var h = shape === 'circle' ? w : w / (W >= H ? 16 / 9 : 3 / 4);
+    var pad = 0.03 * m;
+    var radius = 0.03 * m;
+    s.width = (w / W * 100) + '%';
+    s.height = (h / H * 100) + '%';
+    s.borderRadius = shape === 'circle' ? '50%' : (radius / w * 100) + '% / ' + (radius / h * 100) + '%';
+    s.boxShadow = '0 0 0 3px rgba(255, 255, 255, .9), 0 10px 30px rgba(0, 0, 0, .35)';
+    if (corner.charAt(1) === 'r') s.right = (pad / W * 100) + '%'; else s.left = (pad / W * 100) + '%';
+    if (corner.charAt(0) === 'b') s.bottom = (pad / H * 100) + '%'; else s.top = (pad / H * 100) + '%';
+  }
+
+  function updateHeadUi() {
+    var on = head.type !== 'none';
+    var rec = state.recording;
+    var shape = els.headShape.value;
+    els.btnCam.disabled = rec;
+    els.btnHeadFile.disabled = rec;
+    els.btnHeadOff.disabled = rec || !on;
+    els.headOpts.hidden = !on;
+    els.headCornerWrap.hidden = (shape === 'strip' || shape === 'full');
+    els.headSizeWrap.hidden = (shape === 'full');
+    els.stage.classList.toggle('head-full', on && shape === 'full');
+    if (on) layoutHead();
+  }
+
+  function clearHeadSource() {
+    if (head.cam) {
+      head.cam.getTracks().forEach(function (t) { t.stop(); });
+      head.cam = null;
+    }
+    els.head.pause();
+    els.head.srcObject = null;
+    if (head.url) {
+      URL.revokeObjectURL(head.url);
+      head.url = '';
+    }
+    els.head.removeAttribute('src');
+    els.head.load();
+    els.head.muted = true;
+    removeFileDurOption();
+    head.type = 'none';
+    head.name = '';
+    head.micOk = false;
+  }
+
+  function stopHead() {
+    clearHeadSource();
+    els.head.hidden = true;
+    setMsg(els.headMsg, '', '');
+    updateHeadUi();
+  }
+
+  function applyDefaultShape() {
+    if (state.lastGenerated && state.html === state.lastGenerated) els.headShape.value = 'full';
+  }
+
+  async function startCamera() {
+    if (state.recording) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setMsg(els.headMsg, 'Бул браузерде веб-камераны колдонуу мүмкүн эмес.', 'err');
+      return;
+    }
+    setMsg(els.headMsg, 'Камерага уруксат суралып жатат…', '');
+    var stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true });
+    } catch (e) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } catch (e2) {
+        stream = null;
+      }
+    }
+    if (!stream) {
+      setMsg(els.headMsg, 'Камера күйгөн жок. Браузерден камерага уруксат берип, кайра аракет кылыңыз.', 'err');
+      return;
+    }
+    var wasOff = head.type === 'none';
+    clearHeadSource();
+    head.type = 'cam';
+    head.cam = stream;
+    head.micOk = stream.getAudioTracks().length > 0;
+    els.head.muted = true;
+    els.head.loop = false;
+    els.head.srcObject = new MediaStream(stream.getVideoTracks());
+    els.head.hidden = false;
+    els.head.play().catch(noop);
+    if (wasOff) applyDefaultShape();
+    updateHeadUi();
+    if (head.micOk) setMsg(els.headMsg, 'Веб-камера күйүк, үн микрофондон жазылат.', 'ok');
+    else setMsg(els.headMsg, 'Веб-камера күйүк, бирок микрофон жеткиликсиз: видео үнсүз жазылат.', 'warn');
+  }
+
+  function loadHeadFile(file) {
+    if (!file || state.recording) return;
+    if (file.type && file.type.indexOf('video/') !== 0) {
+      setMsg(els.headMsg, 'Бул видео файл эмес окшойт. MP4 же WebM файлын тандаңыз.', 'warn');
+      return;
+    }
+    var wasOff = head.type === 'none';
+    clearHeadSource();
+    head.type = 'file';
+    head.name = file.name;
+    head.url = URL.createObjectURL(file);
+    els.head.muted = true;
+    els.head.loop = true;
+    els.head.src = head.url;
+    els.head.hidden = false;
+    els.head.play().catch(noop);
+    if (wasOff) applyDefaultShape();
+    updateHeadUi();
+    setMsg(els.headMsg, 'Видео кошулду: ' + file.name + '. Азыр үнсүз ойноп турат, жазуу учурунда үнү кошулат.', 'ok');
+  }
+
+  els.head.addEventListener('loadedmetadata', function () {
+    if (head.type !== 'file') return;
+    var d = els.head.duration;
+    if (isFinite(d) && d >= 1 && d <= 900) setFileDurOption(Math.ceil(d));
+  });
+  els.head.addEventListener('error', function () {
+    if (head.type !== 'file') return;
+    stopHead();
+    setMsg(els.headMsg, 'Бул видеону браузер ойното алган жок. MP4 же WebM форматын колдонуп көрүңүз.', 'err');
+  });
+
+  els.btnCam.addEventListener('click', startCamera);
+  els.btnHeadFile.addEventListener('click', function () { els.headFile.click(); });
+  els.headFile.addEventListener('change', function () {
+    loadHeadFile(els.headFile.files && els.headFile.files[0]);
+    els.headFile.value = '';
+  });
+  els.btnHeadOff.addEventListener('click', stopHead);
+  els.headShape.addEventListener('change', updateHeadUi);
+  els.headCorner.addEventListener('change', updateHeadUi);
+  els.headSize.addEventListener('input', updateHeadUi);
+  els.headMirror.addEventListener('change', updateHeadUi);
+
+  /* ---------- 3а. браузерде жазуу ---------- */
+  var MIME = {
+    mp4: {
+      av: ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4'],
+      v: ['video/mp4;codecs=avc1.42E01E', 'video/mp4']
+    },
+    webm: {
+      av: ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'],
+      v: ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+    }
+  };
+  function pickMime(ext, withAudio) {
+    if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+    var list = MIME[ext][withAudio ? 'av' : 'v'];
+    for (var i = 0; i < list.length; i++) {
+      if (MediaRecorder.isTypeSupported(list[i])) return list[i];
+    }
+    return '';
+  }
+
+  var formats = [];
+  (function initFormats() {
+    if (pickMime('mp4', false)) formats.push({ ext: 'mp4', label: 'MP4' });
+    if (pickMime('webm', false)) formats.push({ ext: 'webm', label: 'WebM' });
+    formats.forEach(function (f) {
+      var opt = document.createElement('option');
+      opt.textContent = f.label;
+      els.fmtSel.appendChild(opt);
+    });
+    var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && formats.length);
+    if (!canRecord) {
+      els.btnRec.disabled = true;
+      els.fmtSel.disabled = true;
+      setMsg(els.recMsg, 'Бул браузерде экранды жазуу колдоого алынбайт. Компьютерде Chrome же Edge колдонуңуз же командалык сап ыкмасына өтүңүз.', 'warn');
+    }
+  })();
+
+  function setRecUi(on) {
+    els.btnRec.disabled = on;
+    els.btnStop.disabled = !on;
+    els.sizeSel.disabled = on;
+    els.durSel.disabled = on;
+    els.fmtSel.disabled = on;
+    els.btnReplay.disabled = on;
+    els.btnShow.disabled = on;
+    els.btnMg.disabled = on;
+    if (!on && head.type === 'file') els.head.muted = true;
+    updateHeadUi();
+  }
+
+  function releaseStream() {
+    if (state.stream) {
+      state.stream.getTracks().forEach(function (t) { t.stop(); });
+      state.stream = null;
+    }
+  }
+
+  function abortRecording(text, kind) {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    state.recorder = null;
+    state.chunks = [];
+    releaseStream();
+    state.recording = false;
+    setRecUi(false);
+    setMsg(els.recMsg, text, kind);
+  }
+
+  function stopRecording() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    var rec = state.recorder;
+    if (rec) {
+      if (rec.state !== 'inactive') rec.stop();
+      return;
+    }
+    if (state.recording) abortRecording('Жазуу токтотулду.', 'warn');
+  }
+
+  function finishRecording(fmt, cropped) {
+    var blob = new Blob(state.chunks, { type: 'video/' + fmt.ext });
+    state.chunks = [];
+    state.recorder = null;
+    releaseStream();
+    state.recording = false;
+    setRecUi(false);
+    if (!blob.size) {
+      setMsg(els.recMsg, 'Видео бош чыкты. Кайра аракет кылып көрүңүз.', 'err');
+      return;
+    }
+    if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
+    state.videoUrl = URL.createObjectURL(blob);
+    els.resultVideo.src = state.videoUrl;
+    els.resultLink.href = state.videoUrl;
+    els.resultLink.download = 'video.' + fmt.ext;
+    els.resultWrap.hidden = false;
+    var text = 'Видео даяр (' + formatSize(blob.size) + ').';
+    if (!cropped) text += ' Эскертүү: алдын ала көрүү терезеси өзүнчө кесилген жок, тандалган экран толугу менен жазылды.';
+    setMsg(els.recMsg, text, cropped ? 'ok' : 'warn');
+  }
+
+  async function startRecording() {
+    if (state.recording || !state.html || !formats.length) return;
+    var fmt = formats[els.fmtSel.selectedIndex] || formats[0];
+    var dur = getDur();
+
+    state.recording = true;
+    setRecUi(true);
+    els.resultWrap.hidden = true;
+    var useFileAudio = head.type === 'file' && ensureAudioGraph();
+    if (useFileAudio && audio.ctx.state === 'suspended') audio.ctx.resume().catch(noop);
+    setMsg(els.recMsg, 'Даярдалып жатат…', '');
+    els.stage.scrollIntoView({ block: 'center' });
+
+    var stream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: 30 },
+        audio: false,
+        preferCurrentTab: true,
+        selfBrowserSurface: 'include'
+      });
+    } catch (err) {
+      abortRecording('Жазуу башталган жок: экранды бөлүшүүгө уруксат берилген жок.', 'warn');
+      return;
+    }
+    state.stream = stream;
+    var track = stream.getVideoTracks()[0];
+    track.addEventListener('ended', stopRecording);
+
+    var cropped = false;
+    if (window.CropTarget && typeof track.cropTo === 'function') {
+      try {
+        var target = await window.CropTarget.fromElement(els.stage);
+        await track.cropTo(target);
+        cropped = true;
+      } catch (e) {
+        cropped = false;
+      }
+    }
+
+    await wait(400);
+    if (!state.recording) return;
+
+    var audioTracks = [];
+    if (head.type === 'cam' && head.cam) {
+      audioTracks = head.cam.getAudioTracks().filter(function (t) { return t.readyState === 'live'; });
+    } else if (useFileAudio) {
+      audioTracks = audio.dest.stream.getAudioTracks();
+    }
+    var recStream = new MediaStream([track].concat(audioTracks));
+    var mime = pickMime(fmt.ext, audioTracks.length > 0) || pickMime(fmt.ext, false);
+    var options = { videoBitsPerSecond: 8000000 };
+    if (mime) options.mimeType = mime;
+    if (audioTracks.length) options.audioBitsPerSecond = 128000;
+
+    var recorder;
+    try {
+      recorder = new MediaRecorder(recStream, options);
+    } catch (e) {
+      abortRecording('Жазууну баштоо мүмкүн болгон жок. Башка форматты тандап көрүңүз.', 'err');
+      return;
+    }
+    state.chunks = [];
+    recorder.ondataavailable = function (e) { if (e.data && e.data.size) state.chunks.push(e.data); };
+    recorder.onstop = function () { finishRecording(fmt, cropped); };
+    recorder.onerror = function () { abortRecording('Жазуу учурунда ката кетти. Кайра аракет кылып көрүңүз.', 'err'); };
+    state.recorder = recorder;
+    mountFrame();
+    if (head.type === 'file') {
+      try { els.head.currentTime = 0; } catch (e) { /* видео даяр эмес болсо, улантабыз */ }
+      els.head.muted = !useFileAudio;
+      els.head.play().catch(noop);
+    }
+    recorder.start(1000);
+    state.startedAt = performance.now();
+
+    state.timer = setInterval(function () {
+      var elapsed = (performance.now() - state.startedAt) / 1000;
+      if (elapsed >= dur) { stopRecording(); return; }
+      setMsg(els.recMsg, 'Жазылып жатат: ' + Math.floor(elapsed) + ' / ' + dur + ' сек. Бүткүчө баракты жылдырбаңыз.', '');
+    }, 200);
+  }
+
+  els.btnRec.addEventListener('click', startRecording);
+  els.btnStop.addEventListener('click', stopRecording);
+
+  /* ---------- 3б. командалык сап ---------- */
+  els.btnScript.addEventListener('click', function () {
+    download(RECORD_JS, 'record.js', 'text/javascript;charset=utf-8');
+  });
+  els.btnSaveHtml.addEventListener('click', function () {
+    if (!state.html) return;
+    download(state.html, getFileName(), 'text/html;charset=utf-8');
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      var src = $(btn.getAttribute('data-copy'));
+      var ok = await copyText(src ? src.textContent : '');
+      toast(ok ? 'Көчүрүлдү' : 'Көчүрүү мүмкүн болгон жок');
+    });
+  });
+
+  updateCommands();
+})();
+</script>
+</body>
+</html>

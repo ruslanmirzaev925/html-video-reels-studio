@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Reels Explainer &amp; Motion Graphics Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --crimson: #FF2A3C;
+      --crimson-glow: rgba(255, 42, 60, 0.55);
+      --accent: #FF2A3C;
+      --accent-secondary: #E11D48;
+      --accent-glow: rgba(255, 42, 60, 0.55);
+      --accent-text: #FFFFFF;
+      --claude-orange: #D97757;
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #161923 0%, #090A0F 55%, #050608 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 9:16 Broadcast Reel Canvas */
+    .reel-frame {
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-width: 396px;
+      max-height: 84vh;
+      background: #0A0B0F;
+      border-radius: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 30px 90px -15px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 0 60px var(--accent-glow);
+      transition: transform 0.4s var(--spring-ease), box-shadow 0.4s ease, filter 0.35s ease;
+    }
+
+    /* Montage Preset Visual Grades */
+    .reel-frame.preset-viral {
+      --accent: #FF2A3C;
+      --accent-secondary: #E11D48;
+      --accent-glow: rgba(255, 42, 60, 0.55);
+      --accent-text: #FFFFFF;
+    }
+
+    .reel-frame.preset-cinema {
+      --accent: #F59E0B;
+      --accent-secondary: #D97706;
+      --accent-glow: rgba(245, 158, 11, 0.52);
+      --accent-text: #090D16;
+    }
+
+    .reel-frame.preset-cinema #motionStage img {
+      filter: contrast(1.12) saturate(1.18) sepia(0.14) hue-rotate(-6deg);
+    }
+
+    .reel-frame.preset-cyber {
+      --accent: #06B6D4;
+      --accent-secondary: #8B5CF6;
+      --accent-glow: rgba(6, 182, 212, 0.6);
+      --accent-text: #FFFFFF;
+    }
+
+    .reel-frame.preset-cyber #motionStage img {
+      filter: contrast(1.16) saturate(1.25) hue-rotate(8deg);
+    }
+
+    .reel-frame.preset-minimal {
+      --accent: #F8FAFC;
+      --accent-secondary: #CBD5E1;
+      --accent-glow: rgba(248, 250, 252, 0.35);
+      --accent-text: #090D16;
+    }
+
+    .reel-frame.preset-minimal #motionStage img {
+      filter: contrast(1.06) saturate(0.88);
+    }
+
+    /* Preset-Specific Overlay Decorations (Cinema Letterbox / Cyber Grid) */
+    .cinema-bars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.88) 6.5%, transparent 6.6%, transparent 93.4%, rgba(0, 0, 0, 0.88) 93.5%, rgba(0, 0, 0, 0.88) 100%);
+    }
+
+    .reel-frame.preset-cinema .cinema-bars {
+      opacity: 1;
+    }
+
+    .cyber-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .reel-frame.preset-cyber .cyber-grid-overlay {
+      opacity: 1;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: absolute;
+      inset: -20%;
+      width: 140%;
+      height: 140%;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+      background-size: 16px 16px;
+      animation: grainShift 0.35s steps(2) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-4px, 3px); }
+      100% { transform: translate(3px, -4px); }
+    }
+
+    .studio-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 24;
+      background:
+        radial-gradient(circle at 50% 42%, transparent 46%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, transparent 24%, transparent 62%, rgba(0, 0, 0, 0.92) 100%);
+    }
+
+    /* Smooth Ken Burns Motion */
+    @keyframes kenBurnsZoom {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+    }
+
+    .ken-burns {
+      animation: kenBurnsZoom 9s ease-out forwards;
+    }
+
+    /* Spring Entrance Animations */
+    @keyframes popSpring {
+      0% { opacity: 0; transform: scale(0.68) translateY(22px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .anim-spring {
+      animation: popSpring 0.55s var(--pop-ease) forwards;
+    }
+
+    @keyframes slideStickerIn {
+      0% { opacity: 0; transform: translateX(36px) scale(0.85) rotate(6deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(var(--rot, 0deg)); }
+    }
+
+    .anim-sticker {
+      animation: slideStickerIn 0.48s var(--pop-ease) forwards;
+    }
+
+    /* Cutout / Sticker Portrait with White Die-Cut Outline */
+    .cutout-sticker-card {
+      position: relative;
+      border-radius: 28px;
+      border: 5px solid #FFFFFF;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.4),
+        0 0 28px var(--accent-glow);
+      overflow: hidden;
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+      transition: all 0.35s ease;
+    }
+
+    .cutout-sticker-card.soft-mode {
+      border-radius: 9999px;
+      border: 4px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* Animated Karaoke Captions */
+    .caption-stage {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.25;
+      text-align: center;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px 7px;
+    }
+
+    .k-word {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.16s var(--pop-ease);
+    }
+
+    .k-word.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      color: var(--accent-text);
+      transform: scale(1.13) translateY(-2px);
+      box-shadow:
+        0 8px 22px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .k-word.past {
+      color: #FFFFFF;
+    }
+
+    /* Editing Architecture Style Modifiers */
+    @keyframes whipZoomIn {
+      0% { transform: scale(1.28) rotate(-1.5deg); filter: blur(3px); }
+      100% { transform: scale(1.02) rotate(0deg); filter: blur(0px); }
+    }
+
+    .anim-whip-zoom {
+      animation: whipZoomIn 0.42s var(--spring-ease) forwards;
+    }
+
+    .paper-card {
+      background: #F8F5EE;
+      color: #111827;
+      border: 2px solid #111827;
+      box-shadow: 5px 5px 0px #111827;
+    }
+
+    .reel-frame.style-vox {
+      background: #141311;
+    }
+
+    .reel-frame.style-vox .k-word.active {
+      background: #FACC15;
+      color: #111827;
+      border-radius: 3px;
+      transform: scale(1.08) rotate(-1deg);
+    }
+
+    .reel-frame.style-broll .k-word.active {
+      background: #FF2A3C;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .reel-frame.style-kinetic .k-word.active {
+      background: #FFFFFF;
+      color: #090A0F;
+      transform: scale(1.22);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.45);
+    }
+
+    .reel-frame.style-film .k-word.active {
+      background: #D97706;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes float3D {
+      0%, 100% { transform: perspective(700px) rotateY(-8deg) rotateX(3deg) translateY(0); }
+      50% { transform: perspective(700px) rotateY(8deg) rotateX(-3deg) translateY(-6px); }
+    }
+
+    .anim-3d-float {
+      animation: float3D 4s ease-in-out infinite;
+    }
+
+    /* Clean Screen Recording Mode */
+    body.clean-record-mode .studio-sidebar,
+    body.clean-record-mode .reels-hud-chrome,
+    body.clean-record-mode .ig-bottom-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    body.clean-record-mode {
+      background: #000000;
+    }
+
+    body.clean-record-mode .reel-frame {
+      max-height: 94vh;
+      max-width: 430px;
+      box-shadow: none;
+    }
+
+    /* Calendar Page Flip */
+    @keyframes flipLeaf {
+      0% { transform: rotateX(0deg) translateY(0); opacity: 1; }
+      50% { transform: rotateX(-75deg) translateY(-10px); opacity: 0.9; }
+      100% { transform: rotateX(-145deg) translateY(18px); opacity: 0; }
+    }
+
+    .calendar-leaf-anim {
+      transform-origin: top center;
+      animation: flipLeaf 0.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Blinking Cursor */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #D97757;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: cursorBlink 0.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 p-4 sm:p-6">
+
+  <!-- LEFT: 9:16 BROADCAST INSTAGRAM REELS FRAME -->
+  <div class="flex flex-col items-center w-full max-w-[400px] shrink-0">
+    <div id="reelFrame" class="reel-frame preset-viral">
+      <!-- Film Grain, Cinema Bars, Cyber Grid & Studio Vignette Layers -->
+      <div class="film-grain"></div>
+      <div class="cinema-bars"></div>
+      <div class="cyber-grid-overlay"></div>
+      <div class="studio-vignette"></div>
+
+      <!-- TOP IG REELS PROGRESS SEGMENTS & HUD -->
+      <div class="reels-hud-chrome absolute top-0 inset-x-0 z-40 pt-3.5 px-3.5 bg-gradient-to-b from-black/80 via-black/35 to-transparent">
+        <div id="topProgressGrid" class="grid grid-cols-6 gap-1.5 mb-2.5"></div>
+        <div class="flex items-center justify-between text-white/95 text-xs px-0.5">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-sm">Reels</span>
+            <span id="presetBadgeHud" class="px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[9px] font-mono-tech font-extrabold uppercase text-white">
+              VIRAL RED
+            </span>
+            <span id="sfxHudPill" class="opacity-0 transition-opacity duration-200 px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-mono-tech font-bold text-amber-300">
+              SFX • WHOOSH
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="timecodeHud" class="font-mono-tech text-[11px] text-white/80 bg-black/45 px-2 py-0.5 rounded-md border border-white/10">
+              00:00 / 00:40
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC MOTION GRAPHICS STAGE (6 SCENES) -->
+      <div id="motionStage" class="absolute inset-0 z-10 w-full h-full"></div>
+
+      <!-- ANIMATED KARAOKE CAPTIONS (SUBTITLES) -->
+      <div class="absolute bottom-[106px] inset-x-4 z-30 pointer-events-none">
+        <div id="karaokeStage" class="caption-stage"></div>
+      </div>
+
+      <!-- BOTTOM INSTAGRAM REELS PROFILE BAR -->
+      <div class="ig-bottom-chrome absolute bottom-0 inset-x-0 z-30 px-4 pb-4 pt-6 bg-gradient-to-t from-black/95 via-black/65 to-transparent flex items-end justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            id="hudAvatarImg"
+            alt="Profile"
+            class="w-9 h-9 rounded-full object-cover border-2 border-white/90 shrink-0"
+          />
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="hudHandleText" class="text-xs font-extrabold text-white truncate">@videographer_osh</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-bold rounded border border-white/40 text-white/90">Подписаться</span>
+            </div>
+            <p class="text-[11px] text-white/75 truncate">Ош, Кыргызстан • 8+ лет съёмки 🎥</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-2 text-white/90 text-xs shrink-0 pl-2">
+          <div class="flex flex-col items-center">
+            <span class="text-base leading-none">❤️</span>
+            <span class="text-[9px] font-bold mt-0.5">14.8K</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="text-base leading-none">💬</span>
+            <span class="text-[9px] font-bold mt-0.5">428</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER PLAY/PAUSE TAP OVERLAY -->
+      <button
+        id="tapPlayOverlay"
+        aria-label="Play or Pause Reel"
+        class="absolute inset-0 z-20 w-full h-full bg-transparent cursor-pointer focus:outline-none"
+      ></button>
+    </div>
+
+    <!-- EXIT CLEAN RECORDING FLOATING PILL (VISIBLE ONLY IN CLEAN MODE) -->
+    <button
+      id="exitCleanBtn"
+      class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xl border border-white/25 text-white text-xs font-bold shadow-2xl transition cursor-pointer"
+    >
+      ✕ Башкаруу панелин кайтаруу
+    </button>
+  </div>
+
+  <!-- RIGHT: STUDIO DIRECTOR CONTROL PANEL -->
+  <div class="studio-sidebar w-full max-w-2xl bg-[#11131A]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF2A3C] animate-pulse"></span>
+          <span class="text-[11px] font-mono-tech uppercase tracking-widest text-slate-400 font-bold">
+            Motion Graphics Explainer Studio
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-black text-white mt-0.5">
+          Instagram Reels Конструктор &amp; Плеер
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="sfxToggleBtn"
+          class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition cursor-pointer"
+        >
+          🔊 SFX Күйүк
+        </button>
+        <button
+          id="cleanScreenBtn"
+          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition cursor-pointer"
+        >
+          🎥 Таза экран
+        </button>
+      </div>
+    </div>
+
+    <!-- Playback Transport & Timeline Scrubber -->
+    <div class="bg-black/45 rounded-2xl p-4 border border-white/[0.08] space-y-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button
+            id="playPauseBtn"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF2A3C] to-[#E11D48] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-[#FF2A3C]/30 transition cursor-pointer"
+          >
+            ⏸ Тыныгуу
+          </button>
+          <button
+            id="restartBtn"
+            class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition cursor-pointer"
+          >
+            ↺ Башынан
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+          <button data-speed="1" class="speed-btn px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-mono-tech font-bold cursor-pointer">
+            1.0x
+          </button>
+          <button data-speed="1.25" class="speed-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-xs font-mono-tech font-bold cursor-pointer">
+            1.25x
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <input
+          id="timelineScrubber"
+          type="range"
+          min="0"
+          max="40"
+          step="0.05"
+          value="0"
+          class="w-full accent-[#FF2A3C] cursor-pointer h-1.5 bg-white/15 rounded-lg"
+        />
+        <div class="flex justify-between text-[11px] font-mono-tech text-slate-400">
+          <span id="scrubberCurrent">00:00.0</span>
+          <span id="activeChapterTitle" class="text-white font-semibold">1. Hook — Суроо жана үзүндүлөр</span>
+          <span>00:40.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-Chapter Quick Navigation Pills -->
+    <div>
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Сценарийдин 6 бөлүгү
+        </span>
+        <span class="text-[11px] text-slate-500">
+          5-бөлүктө «Мурун / Азыр» сыдырмасын жылдырып көрүңүз
+        </span>
+      </div>
+      <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+
+    <!-- MONTAGE STYLE & COLOR GRADE PRESET SWITCHER -->
+    <div class="bg-black/45 rounded-2xl p-4 border border-white/[0.08] space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+          <span>🎬</span>
+          <span>Монтаж стили (8 Editing Formats)</span>
+        </h2>
+        <span id="activePresetLabel" class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-[#FF2A3C]/20 text-[#FF6B78] border border-[#FF2A3C]/30 font-bold">
+          Talking Head + Motion
+        </span>
+      </div>
+      <div id="presetSwitcherGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+    </div>
+
+    <!-- ELEVENLABS AI VOICEOVER (TTS) INTEGRATION PANEL -->
+    <div class="bg-black/45 rounded-2xl p-4 border border-white/[0.08] space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+            <span>🎙️</span>
+            <span>ElevenLabs AI Үн коштоо (Voiceover)</span>
+          </h2>
+          <p class="text-[11px] text-slate-400">
+            Бөлүктөрдүн тексттерин ElevenLabs аркылуу сүйлөтүү жана синхрондоштуруу
+          </p>
+        </div>
+        <span id="elevenStatusBadge" class="text-[10px] font-mono-tech px-2.5 py-1 rounded-full bg-white/10 text-slate-300 border border-white/15 font-bold">
+          Даяр (API күтүүдө)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-400 mb-1">ElevenLabs API Key</label>
+          <input
+            id="elevenApiKeyInput"
+            type="password"
+            placeholder="sk_..."
+            class="w-full px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-mono-tech text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-400 mb-1">Voice ID (Үн идентификатору)</label>
+          <input
+            id="elevenVoiceIdInput"
+            type="text"
+            value="21m00Tcm4TlvDq8ikWAM"
+            placeholder="Voice ID"
+            class="w-full px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-mono-tech text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-2">
+          <button
+            id="generateVoiceoverBtn"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-lg transition cursor-pointer"
+          >
+            🎙️ 6 бөлүктү сүйлөтүү
+          </button>
+          <button
+            id="voiceAutoSyncBtn"
+            class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition cursor-pointer"
+          >
+            🔗 Синхрон: Күйүк
+          </button>
+        </div>
+        <span id="elevenHintText" class="text-[10px] text-slate-400">
+          Ачкыч жергиликтүү сакталат
+        </span>
+      </div>
+    </div>
+
+    <!-- USER PHOTO UPLOAD & CUTOUT MANAGER -->
+    <div class="bg-black/45 rounded-2xl p-4 border border-white/[0.08] space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+            <span>📸</span>
+            <span>Сүрөт галереясы (<span id="photoCountBadge">4</span> сүрөт)</span>
+          </h2>
+          <p class="text-[11px] text-slate-400">
+            Чексиз сүрөт кошуңуз — баары коллаж, B-roll жана 3D кадрларда автоматтык ойнойт
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="clearExtraPhotosBtn"
+            class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-red-500/20 border border-white/15 text-slate-300 hover:text-red-300 text-xs font-bold cursor-pointer transition"
+          >
+            ↺ Тазалоо
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold cursor-pointer transition">
+            ➕ Көп сүрөт кошуу
+            <input id="multiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Dynamic Scrollable Gallery Grid for Unlimited Photos -->
+      <div id="photoGalleryGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-44 overflow-y-auto pr-1"></div>
+
+      <!-- Sticker Outline & Instagram Handle Customization -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-slate-400 font-semibold">Стикер алкагы:</span>
+          <button
+            id="cutoutStyleBtn"
+            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-white cursor-pointer"
+          >
+            ⬜ Бүтүн ак контур
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-slate-400 font-semibold">Ник:</span>
+          <input
+            id="handleInput"
+            type="text"
+            value="@videographer_osh"
+            class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-mono-tech text-white focus:outline-none focus:border-[#FF2A3C] w-40"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PROCEDURAL STUDIO SAMPLE IMAGES (GUARANTEED VISIBLE BACKGROUND PHOTOS)
+    // =========================================================================
+    function createStudioSampleImage(variant) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1280;
+      const ctx = canvas.getContext("2d");
+
+      if (variant === 0) {
+        // Portrait videographer studio scene
+        const grad = ctx.createLinearGradient(0, 0, 720, 1280);
+        grad.addColorStop(0, "#1E3A5F");
+        grad.addColorStop(0.55, "#2E5B44");
+        grad.addColorStop(1, "#0F172A");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Bokeh lights
+        for (let i = 0; i < 18; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = i % 2 === 0 ? "rgba(255, 215, 130, 0.22)" : "rgba(130, 220, 180, 0.2)";
+          ctx.arc((i * 97) % 720, (i * 143) % 900, 35 + (i % 4) * 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Stylized videographer silhouette & camera
+        ctx.fillStyle = "#182238";
+        ctx.beginPath();
+        ctx.roundRect(170, 520, 380, 620, 90);
+        ctx.fill();
+
+        // Head
+        ctx.fillStyle = "#E8B89A";
+        ctx.beginPath();
+        ctx.arc(360, 410, 95, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.arc(360, 382, 96, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Camera body on strap
+        ctx.fillStyle = "#0B0F19";
+        ctx.strokeStyle = "#94A3B8";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(275, 670, 170, 115, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = "#38BDF8";
+        ctx.arc(360, 728, 36, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (variant === 1) {
+        // Wedding shoot outdoor scene
+        const grad = ctx.createLinearGradient(0, 0, 0, 1280);
+        grad.addColorStop(0, "#64748B");
+        grad.addColorStop(0.5, "#94A3B8");
+        grad.addColorStop(1, "#334155");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Floral arch & wedding couple glow
+        ctx.fillStyle = "rgba(255, 250, 240, 0.85)";
+        ctx.beginPath();
+        ctx.arc(460, 540, 95, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(380, 620, 165, 420, 45);
+        ctx.fill();
+
+        // Videographer with gimbal
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(210, 490, 65, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(120, 565, 185, 480, 40);
+        ctx.fill();
+      } else if (variant === 2) {
+        // Green mountain meadow scene (Osh nature)
+        const sky = ctx.createLinearGradient(0, 0, 0, 720);
+        sky.addColorStop(0, "#2D5A3C");
+        sky.addColorStop(1, "#4D7C3F");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 720, 750);
+
+        const meadow = ctx.createLinearGradient(0, 700, 0, 1280);
+        meadow.addColorStop(0, "#7CB342");
+        meadow.addColorStop(1, "#558B2F");
+        ctx.fillStyle = meadow;
+        ctx.fillRect(0, 700, 720, 580);
+
+        // Person in white t-shirt
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(430, 560, 125, 195, 26);
+        ctx.fill();
+        ctx.fillStyle = "#1E3A5F";
+        ctx.fillRect(445, 750, 95, 210);
+      } else {
+        // Mountain road & SUV location
+        const grad = ctx.createLinearGradient(0, 0, 0, 1280);
+        grad.addColorStop(0, "#6B8E4E");
+        grad.addColorStop(0.55, "#8FA86A");
+        grad.addColorStop(1, "#4A5D36");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Dark SUV silhouette
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.roundRect(70, 520, 420, 290, 34);
+        ctx.fill();
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillRect(180, 710, 200, 36);
+      }
+
+      return canvas.toDataURL("image/jpeg", 0.9);
+    }
+
+    const userPhotos = [
+      createStudioSampleImage(0),
+      createStudioSampleImage(1),
+      createStudioSampleImage(2),
+      createStudioSampleImage(3)
+    ];
+
+    // =========================================================================
+    // 2. WEB AUDIO API STUDIO SOUND DESIGN ENGINE (SYNTHESIZED SFX)
+    // =========================================================================
+    class StudioAudioEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playWhoosh() {
+        if (!this.enabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.32);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {}
+      }
+
+      playPop(freq = 640) {
+        if (!this.enabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.09);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        } catch (e) {}
+      }
+
+      playBassDrop() {
+        if (!this.enabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.45);
+
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } catch (e) {}
+      }
+    }
+
+    const sfx = new StudioAudioEngine();
+
+    // =========================================================================
+    // 3. 6-PART REELS SCRIPT & TIMELINE DEFINITIONS (40 SECONDS TOTAL)
+    // =========================================================================
+    const TOTAL_DURATION = 40;
+
+    const CHAPTERS = [
+      {
+        id: 0,
+        start: 0,
+        end: 5,
+        shortTitle: "1. Hook (0:00–0:05)",
+        fullTitle: "1. Hook — Суроо жана съёмка үзүндүлөрү",
+        sfxLabel: "SFX • WHOOSH + HIT",
+        words: [
+          "Эмнеге", "кээ", "бир", "видеографтар", "монтаждан", "чарчабай,",
+          "тескерисинче", "көбүрөөк", "кардар", "табат?"
+        ]
+      },
+      {
+        id: 1,
+        start: 5,
+        end: 11,
+        shortTitle: "2. Таанышуу (0:05–0:11)",
+        fullTitle: "2. Таанышуу — Ак контурдуу стикер & Тегдер",
+        sfxLabel: "SFX • STICKER POP",
+        words: [
+          "Мен", "—", "той", "видеографымын.", "Ош", "шаарында",
+          "иштейм,", "съёмка", "тажрыйбам", "8", "жылдан", "ашты."
+        ]
+      },
+      {
+        id: 2,
+        start: 11,
+        end: 19,
+        shortTitle: "3. Мурун кандай болгон",
+        fullTitle: "3. «Как было раньше» — Календарь & 12% Экспорт",
+        sfxLabel: "SFX • BASS DROP + TICK",
+        words: [
+          "Мурда", "бир", "тойдун", "монтажына", "бир", "нече",
+          "жума", "кетчү.", "Экспорт", "күтүү,", "баарын", "кол", "менен", "чогултуу..."
+        ]
+      },
+      {
+        id: 3,
+        start: 19,
+        end: 27,
+        shortTitle: "4. Азыр кандай (Claude)",
+        fullTitle: "4. «Азыр кандай» — Claude UI & Даяр монтаж",
+        sfxLabel: "SFX • AI CHIME",
+        words: [
+          "Азыр", "болсо", "Claude’га", "тапшырма", "берем", "—",
+          "ал", "секунданын", "ичинде", "даяр", "монтаж", "планын", "чыгарат."
+        ]
+      },
+      {
+        id: 4,
+        start: 27,
+        end: 34,
+        shortTitle: "5. Далил (Мурун / Азыр)",
+        fullTitle: "5. Далил — Сапаттуу кадрлар жана ылдамдык",
+        sfxLabel: "SFX • SHUTTER",
+        words: [
+          "Ошонун", "аркасында", "съёмкага", "көбүрөөк", "убакыт",
+          "калат", "жана", "кардарлар", "натыйжага", "ыраазы."
+        ]
+      },
+      {
+        id: 5,
+        start: 34,
+        end: 40,
+        shortTitle: "6. Чакырык (CTA Direct)",
+        fullTitle: "6. Үйрөнгүңүз келеби? — Написать & Жду в Direct!",
+        sfxLabel: "SFX • DIRECT DING",
+        words: [
+          "Ушундай", "ыкма", "менен", "иштөөнү", "үйрөнгүңүз",
+          "келеби?", "Жду", "в", "Direct!"
+        ]
+      }
+    ];
+
+    const MONTAGE_PRESETS = [
+      {
+        key: "talking",
+        name: "Talking Head + Motion",
+        tag: "Спикер стикер + тегдер",
+        dot: "bg-[#FF2A3C]",
+        hud: "TALKING HEAD + MOTION",
+        captionFont: "'Montserrat', sans-serif"
+      },
+      {
+        key: "broll",
+        name: "Dynamic B-Roll Cuts",
+        tag: "Тез кесилиш + Whip Zoom",
+        dot: "bg-amber-400",
+        hud: "DYNAMIC B-ROLL",
+        captionFont: "'Montserrat', sans-serif"
+      },
+      {
+        key: "split",
+        name: "Split-Screen & UI",
+        tag: "Эки бөлүнгөн экран + AI",
+        dot: "bg-cyan-400",
+        hud: "SPLIT-SCREEN UI",
+        captionFont: "'Inter', sans-serif"
+      },
+      {
+        key: "vox",
+        name: "Vox / Paper Cutout",
+        tag: "Кагаз стикер + маркер",
+        dot: "bg-yellow-300",
+        hud: "VOX EXPLAINER",
+        captionFont: "'JetBrains Mono', monospace"
+      },
+      {
+        key: "collage",
+        name: "Multi-Photo Grid",
+        tag: "4–6 сүрөттүү динамикалык тор",
+        dot: "bg-emerald-400",
+        hud: "MULTI-PHOTO COLLAGE",
+        captionFont: "'Montserrat', sans-serif"
+      },
+      {
+        key: "kinetic",
+        name: "Kinetic Typography",
+        tag: "Ири текст + пульс ритм",
+        dot: "bg-white",
+        hud: "KINETIC TYPE",
+        captionFont: "'Montserrat', sans-serif"
+      },
+      {
+        key: "deck3d",
+        name: "3D Card Deck",
+        tag: "3D айланган карточкалар",
+        dot: "bg-purple-400",
+        hud: "3D CARD DECK",
+        captionFont: "'Inter', sans-serif"
+      },
+      {
+        key: "filmstrip",
+        name: "35mm Film Strip",
+        tag: "Киноплёнка + перфорация",
+        dot: "bg-orange-500",
+        hud: "35MM FILM STRIP",
+        captionFont: "'JetBrains Mono', monospace"
+      }
+    ];
+
+    // =========================================================================
+    // 4. DOM REFERENCES & STATE
+    // =========================================================================
+    let currentTime = 0;
+    let isPlaying = true;
+    let playbackSpeed = 1.0;
+    let lastFrameTs = null;
+    let activeChapterIdx = -1;
+    let cleanScreenActive = false;
+    let splitPercent = 52;
+    let softCutoutMode = false;
+    let customHandle = "@videographer_osh";
+    let activePresetKey = "talking";
+    let lastBrollCutIdx = -1;
+    let voiceAutoSync = true;
+    const voiceAudioCache = {};
+    let currentPlayingVoiceIdx = -1;
+    const activeVoicePlayer = new Audio();
+    activeVoicePlayer.crossOrigin = "anonymous";
+
+    const reelFrame = document.getElementById("reelFrame");
+    const motionStage = document.getElementById("motionStage");
+    const karaokeStage = document.getElementById("karaokeStage");
+    const topProgressGrid = document.getElementById("topProgressGrid");
+    const timecodeHud = document.getElementById("timecodeHud");
+    const sfxHudPill = document.getElementById("sfxHudPill");
+    const timelineScrubber = document.getElementById("timelineScrubber");
+    const scrubberCurrent = document.getElementById("scrubberCurrent");
+    const activeChapterTitle = document.getElementById("activeChapterTitle");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+    const cleanScreenBtn = document.getElementById("cleanScreenBtn");
+    const exitCleanBtn = document.getElementById("exitCleanBtn");
+    const tapPlayOverlay = document.getElementById("tapPlayOverlay");
+    const chapterGrid = document.getElementById("chapterGrid");
+    const hudAvatarImg = document.getElementById("hudAvatarImg");
+    const hudHandleText = document.getElementById("hudHandleText");
+    const multiPhotoInput = document.getElementById("multiPhotoInput");
+    const clearExtraPhotosBtn = document.getElementById("clearExtraPhotosBtn");
+    const photoGalleryGrid = document.getElementById("photoGalleryGrid");
+    const photoCountBadge = document.getElementById("photoCountBadge");
+    const cutoutStyleBtn = document.getElementById("cutoutStyleBtn");
+    const handleInput = document.getElementById("handleInput");
+    const presetSwitcherGrid = document.getElementById("presetSwitcherGrid");
+    const activePresetLabel = document.getElementById("activePresetLabel");
+    const presetBadgeHud = document.getElementById("presetBadgeHud");
+    const elevenApiKeyInput = document.getElementById("elevenApiKeyInput");
+    const elevenVoiceIdInput = document.getElementById("elevenVoiceIdInput");
+    const generateVoiceoverBtn = document.getElementById("generateVoiceoverBtn");
+    const voiceAutoSyncBtn = document.getElementById("voiceAutoSyncBtn");
+    const elevenStatusBadge = document.getElementById("elevenStatusBadge");
+    const elevenHintText = document.getElementById("elevenHintText");
+
+    function setElevenStatus(label, tone = "neutral") {
+      if (!elevenStatusBadge) return;
+      elevenStatusBadge.textContent = label;
+      elevenStatusBadge.className =
+        "text-[10px] font-mono-tech px-2.5 py-1 rounded-full border font-bold " +
+        (tone === "ok"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+          : tone === "err"
+          ? "bg-red-500/20 text-red-300 border-red-400/40"
+          : tone === "work"
+          ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+          : "bg-white/10 text-slate-300 border-white/15");
+    }
+
+    async function synthesizeChapterWithElevenLabs(chapter, apiKey, voiceId) {
+      const spokenText = chapter.words.join(" ");
+      const endpoint = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`;
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "xi-api-key": apiKey.trim()
+        },
+        body: JSON.stringify({
+          text: spokenText,
+          model_id: "eleven_multilingual_v2",
+          voice_settings: {
+            stability: 0.45,
+            similarity_boost: 0.78,
+            style: 0.25,
+            use_speaker_boost: true
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errBody = await response.text().catch(() => "");
+        throw new Error(`HTTP ${response.status}: ${errBody.slice(0, 120)}`);
+      }
+
+      const audioBlob = await response.blob();
+      if (voiceAudioCache[chapter.id]) {
+        URL.revokeObjectURL(voiceAudioCache[chapter.id]);
+      }
+      const url = URL.createObjectURL(audioBlob);
+      voiceAudioCache[chapter.id] = url;
+      return url;
+    }
+
+    async function generateAllVoiceovers() {
+      const apiKey = (elevenApiKeyInput ? elevenApiKeyInput.value : "").trim();
+      const voiceId = (elevenVoiceIdInput ? elevenVoiceIdInput.value : "").trim() || "21m00Tcm4TlvDq8ikWAM";
+
+      if (!apiKey) {
+        setElevenStatus("API Key киргизиңиз", "err");
+        if (elevenHintText) elevenHintText.textContent = "ElevenLabs API ачкычын жазып, кайра басыңыз";
+        return;
+      }
+
+      try {
+        localStorage.setItem("elevenlabs_api_key_v1", apiKey);
+        localStorage.setItem("elevenlabs_voice_id_v1", voiceId);
+      } catch (e) {}
+
+      if (generateVoiceoverBtn) generateVoiceoverBtn.disabled = true;
+      setElevenStatus("Үн түзүлүүдө...", "work");
+
+      try {
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          if (elevenHintText) elevenHintText.textContent = `Бөлүк ${i + 1} / ${CHAPTERS.length} даярдалууда...`;
+          await synthesizeChapterWithElevenLabs(CHAPTERS[i], apiKey, voiceId);
+        }
+        setElevenStatus("6 бөлүк даяр ✓", "ok");
+        if (elevenHintText) elevenHintText.textContent = "Плеер ойногондо үн автоматтык кошулат";
+        sfx.playPop(820);
+        currentPlayingVoiceIdx = -1;
+        triggerVoiceForChapter(activeChapterIdx === -1 ? 0 : activeChapterIdx);
+      } catch (err) {
+        setElevenStatus("Ката (CORS / Key)", "err");
+        if (elevenHintText) elevenHintText.textContent = err.message || "Сурам аткарылбай калды";
+      } finally {
+        if (generateVoiceoverBtn) generateVoiceoverBtn.disabled = false;
+      }
+    }
+
+    function triggerVoiceForChapter(idx) {
+      if (!voiceAutoSync || !isPlaying) return;
+      if (idx === currentPlayingVoiceIdx) return;
+      currentPlayingVoiceIdx = idx;
+
+      const audioUrl = voiceAudioCache[idx];
+      if (!audioUrl) return;
+
+      try {
+        activeVoicePlayer.pause();
+        activeVoicePlayer.src = audioUrl;
+        activeVoicePlayer.playbackRate = playbackSpeed;
+        activeVoicePlayer.currentTime = 0;
+        activeVoicePlayer.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function flashSfxBadge(text) {
+      if (!sfxHudPill) return;
+      sfxHudPill.textContent = text;
+      sfxHudPill.classList.remove("opacity-0");
+      clearTimeout(sfxHudPill._timer);
+      sfxHudPill._timer = setTimeout(() => {
+        sfxHudPill.classList.add("opacity-0");
+      }, 1100);
+    }
+
+    function applyMontagePreset(key) {
+      const preset = MONTAGE_PRESETS.find((p) => p.key === key) || MONTAGE_PRESETS[0];
+      activePresetKey = preset.key;
+
+      reelFrame.classList.remove(
+        "style-talking",
+        "style-broll",
+        "style-split",
+        "style-vox",
+        "style-collage",
+        "style-kinetic",
+        "style-deck3d",
+        "style-filmstrip",
+        "style-film"
+      );
+      reelFrame.classList.add(`style-${preset.key}`);
+      if (preset.key === "filmstrip") reelFrame.classList.add("style-film");
+
+      karaokeStage.style.fontFamily = preset.captionFont;
+      if (activePresetLabel) activePresetLabel.textContent = preset.name;
+      if (presetBadgeHud) presetBadgeHud.textContent = preset.hud;
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        const isSel = btn.dataset.preset === preset.key;
+        btn.classList.toggle("border-[#FF2A3C]", isSel);
+        btn.classList.toggle("bg-[#FF2A3C]/15", isSel);
+        btn.classList.toggle("border-white/10", !isSel);
+        btn.classList.toggle("bg-white/[0.04]", !isSel);
+      });
+
+      sfx.playPop(700);
+      flashSfxBadge(preset.hud);
+      renderScene(activeChapterIdx === -1 ? 0 : activeChapterIdx, true);
+    }
+
+    function refreshAvatarsAndThumbnails() {
+      hudAvatarImg.src = userPhotos[0];
+      if (photoCountBadge) photoCountBadge.textContent = String(userPhotos.length);
+
+      if (photoGalleryGrid) {
+        photoGalleryGrid.innerHTML = userPhotos
+          .map(
+            (src, i) => `
+            <div class="group relative rounded-xl overflow-hidden border ${i === 0 ? "border-[#FF2A3C]" : "border-white/15"} bg-white/5 aspect-square">
+              <img src="${src}" alt="Сүрөт #${i + 1}" class="w-full h-full object-cover" />
+              <div class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono-tech font-bold text-white">
+                #${i + 1}
+              </div>
+              ${
+                i > 0
+                  ? `<button data-set-main="${i}" title="Негизги портрет кылуу" class="opacity-0 group-hover:opacity-100 absolute bottom-1 inset-x-1 py-0.5 rounded bg-[#FF2A3C] text-white text-[9px] font-bold transition cursor-pointer">
+                      Портрет
+                    </button>`
+                  : `<div class="absolute bottom-1 inset-x-1 py-0.5 rounded bg-emerald-500/90 text-slate-950 text-center text-[8px] font-black">
+                      НЕГИЗГИ
+                    </div>`
+              }
+            </div>
+          `
+          )
+          .join("");
+
+        photoGalleryGrid.querySelectorAll("[data-set-main]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.setMain);
+            const [picked] = userPhotos.splice(idx, 1);
+            userPhotos.unshift(picked);
+            sfx.playPop(720);
+            refreshAvatarsAndThumbnails();
+          });
+        });
+      }
+
+      renderScene(activeChapterIdx === -1 ? 0 : activeChapterIdx, true);
+    }
+
+    // =========================================================================
+    // 5. RENDER EACH OF THE 6 MOTION GRAPHICS SCENES
+    // =========================================================================
+    function renderScene(idx, force = false) {
+      if (!force && idx === activeChapterIdx) return;
+      activeChapterIdx = idx;
+
+      const ch = CHAPTERS[idx];
+      activeChapterTitle.textContent = ch.fullTitle;
+      flashSfxBadge(ch.sfxLabel);
+
+      // Update active button state in chapter grid
+      document.querySelectorAll(".chapter-nav-btn").forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add("border-[#FF2A3C]", "bg-[#FF2A3C]/15");
+          btn.classList.remove("border-white/10", "bg-white/[0.04]");
+        } else {
+          btn.classList.remove("border-[#FF2A3C]", "bg-[#FF2A3C]/15");
+          btn.classList.add("border-white/10", "bg-white/[0.04]");
+        }
+      });
+
+      // =====================================================================
+      // STYLE B: DYNAMIC B-ROLL & SPEED RAMPS (FAST CUTS + VIEWFINDER HUD)
+      // =====================================================================
+      if (activePresetKey === "broll") {
+        sfx.playWhoosh();
+        const photoIdx = idx % userPhotos.length;
+        const nextPhotoIdx = (idx + 1) % userPhotos.length;
+        const badges = [
+          "CUT #01 • HOOK 0.4s",
+          "CUT #02 • 8+ YEARS PRO",
+          "CUT #03 • 14 DAYS RENDER",
+          "CUT #04 • AI WORKFLOW 10X",
+          "CUT #05 • OSH CINEMA",
+          "CUT #06 • DIRECT CTA"
+        ];
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img id="brollMainImg" src="${userPhotos[photoIdx]}" alt="B-Roll" class="w-full h-full object-cover anim-whip-zoom" />
+            <!-- Camera Viewfinder Focus Brackets -->
+            <div class="absolute inset-x-6 top-20 bottom-36 border border-white/25 rounded-2xl pointer-events-none z-20 flex flex-col justify-between p-3">
+              <div class="flex justify-between items-center text-[10px] font-mono-tech text-white/90">
+                <span class="px-2 py-0.5 bg-[#FF2A3C] rounded font-bold">● RAW 120FPS</span>
+                <span>ISO 400 • 1/250s • f/1.4</span>
+              </div>
+              <div class="self-center w-12 h-12 border border-amber-400/80 rounded-full flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] font-mono-tech text-amber-300">
+                <span>${badges[idx]}</span>
+                <span>[AF-C LOCK]</span>
+              </div>
+            </div>
+            <!-- Floating Picture-in-Picture Talking Head Bubble -->
+            <div class="absolute bottom-[195px] right-4 w-24 h-24 rounded-full overflow-hidden border-[3px] border-white shadow-2xl z-30 anim-spring">
+              <img src="${userPhotos[0]}" alt="Speaker" class="w-full h-full object-cover" />
+            </div>
+            <!-- Secondary Cut Thumbnail -->
+            <div class="absolute top-28 left-4 w-24 aspect-video rounded-xl overflow-hidden border border-white/50 shadow-xl z-20 opacity-90">
+              <img src="${userPhotos[nextPhotoIdx]}" alt="Next Cut" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE C: SPLIT-SCREEN & UI STORY (TOP VISUAL / BOTTOM INTERACTIVE UI)
+      // =====================================================================
+      if (activePresetKey === "split") {
+        sfx.playPop(740);
+        const topPhoto = userPhotos[(idx + 1) % userPhotos.length];
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full flex flex-col bg-[#0B0D13]">
+            <!-- TOP 46%: CINEMATIC FOOTAGE -->
+            <div class="relative h-[46%] w-full overflow-hidden border-b-2 border-cyan-400/70">
+              <img src="${topPhoto}" alt="Top Split" class="w-full h-full object-cover ken-burns" />
+              <div class="absolute top-14 left-3.5 px-2.5 py-1 rounded-lg bg-black/75 border border-cyan-400/40 text-[10px] font-mono-tech font-bold text-cyan-300">
+                CAM A • ${ch.shortTitle}
+              </div>
+              <img src="${userPhotos[0]}" alt="Pip" class="absolute bottom-3 right-3 w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-xl" />
+            </div>
+
+            <!-- BOTTOM 54%: STORY UI / DATA PANEL -->
+            <div class="flex-1 p-3.5 pt-3 flex flex-col gap-2.5 bg-gradient-to-b from-[#111522] to-[#090B10]">
+              <div class="bg-white/[0.06] border border-white/15 rounded-2xl p-3 space-y-2 anim-spring">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-extrabold text-cyan-300">⚡ Workflow Comparison</span>
+                  <span class="font-mono-tech text-slate-400">Ош • 8+ лет</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="p-2 rounded-xl bg-red-500/15 border border-red-500/30">
+                    <div class="text-[10px] text-red-300 font-bold">МУРУН</div>
+                    <div class="text-sm font-black text-white mt-0.5">14 күн ⏳</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
+                    <div class="text-[10px] text-emerald-300 font-bold">CLAUDE + AI</div>
+                    <div class="text-sm font-black text-white mt-0.5">1 күн 🚀</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-slate-300 bg-black/40 rounded-xl px-2.5 py-1.5 border border-white/10">
+                  ${idx === 5 ? `👉 ${customHandle} — Жду в Direct!` : "✳ Claude AI: Сценарий жана монтаж таймлайны даяр"}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE D: VOX / PAPER CUTOUT EXPLAINER (NEWSPAPER & MARKER GRAPHICS)
+      // =====================================================================
+      if (activePresetKey === "vox") {
+        sfx.playPop(560);
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden bg-[#191714]">
+            <img src="${userPhotos[2 % userPhotos.length]}" alt="Paper Bg" class="w-full h-full object-cover opacity-35 sepia contrast-125" />
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#F8F5EE 1px, transparent 0); background-size: 14px 14px;"></div>
+
+            <!-- Paper Cutout Polaroid Card -->
+            <div class="absolute top-[15%] left-4 w-[48%] paper-card p-2 pb-5 rounded-sm -rotate-3 anim-spring z-20">
+              <img src="${userPhotos[0]}" alt="Polaroid" class="w-full aspect-[3/4] object-cover border border-slate-300" />
+              <div class="mt-1.5 text-[10px] font-mono-tech font-black text-center uppercase tracking-tight">
+                Ош • Видеограф
+              </div>
+            </div>
+
+            <!-- Editorial Headline & Marker Notes -->
+            <div class="absolute top-[19%] right-3.5 w-[46%] flex flex-col gap-2.5 z-30">
+              <div class="paper-card p-2.5 rounded-sm rotate-2 anim-sticker">
+                <div class="text-[9px] font-mono-tech uppercase text-slate-500 font-bold">CASE STUDY #08</div>
+                <div class="text-xs font-black leading-tight mt-0.5">
+                  <span class="bg-yellow-300 px-1">8+ жыл</span> тажрыйба &amp; AI монтаж
+                </div>
+              </div>
+              <div class="paper-card p-2.5 rounded-sm -rotate-1 anim-sticker" style="animation-delay: 0.15s;">
+                <div class="text-[11px] font-extrabold leading-snug">
+                  ${idx === 2 ? "❌ 14 күн кол менен монтаж" : idx === 3 ? "✅ Claude AI: 10x ылдамдык" : idx === 5 ? "📩 Жду в Direct!" : "🎥 Свадебный видеограф"}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE E: MULTI-PHOTO COLLAGE GRID (SHOWCASES ALL UPLOADED PHOTOS)
+      // =====================================================================
+      if (activePresetKey === "collage") {
+        sfx.playPop(690);
+        const gridPics = Array.from({ length: 6 }, (_, k) => userPhotos[(idx + k) % userPhotos.length]);
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full bg-[#090A0F] pt-14 pb-32 px-2.5 flex flex-col gap-2">
+            <div class="grid grid-cols-2 grid-rows-3 gap-2 flex-1">
+              ${gridPics
+                .map(
+                  (src, k) => `
+                  <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-lg anim-spring" style="animation-delay: ${k * 0.05}s;">
+                    <img src="${src}" alt="Grid ${k}" class="w-full h-full object-cover" />
+                    <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono-tech text-white/90">
+                      0${((idx + k) % userPhotos.length) + 1}
+                    </span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+            <!-- Center Floating Badge -->
+            <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 px-4 py-2 rounded-2xl bg-black/85 backdrop-blur-xl border-2 border-emerald-400 text-center shadow-2xl anim-spring">
+              <div class="text-[10px] font-mono-tech text-emerald-300 font-bold">PORTFOLIO • ${userPhotos.length} КАДР</div>
+              <div class="text-xs font-black text-white mt-0.5">${ch.shortTitle}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE F: KINETIC TYPOGRAPHY (BOLD STAGE TEXT + PULSE BACKGROUND)
+      // =====================================================================
+      if (activePresetKey === "kinetic") {
+        sfx.playBassDrop();
+        const bgPic = userPhotos[idx % userPhotos.length];
+        const bigHooks = [
+          "ЭМНЕГЕ ТЕЗ?",
+          "8+ ЖЫЛ ОШ",
+          "14 КҮН ⏳",
+          "CLAUDE AI ⚡",
+          "10X САПАТ",
+          "DIRECT ✈️"
+        ];
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden bg-black">
+            <img src="${bgPic}" alt="Kinetic Bg" class="w-full h-full object-cover opacity-50 scale-110 ken-burns" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/85"></div>
+            <div class="absolute top-[22%] inset-x-4 z-20 text-center anim-spring">
+              <div class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[10px] font-mono-tech font-bold text-white mb-2">
+                CHAPTER 0${idx + 1} / 06
+              </div>
+              <div class="font-display font-black text-4xl tracking-tight text-white uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)]">
+                ${bigHooks[idx]}
+              </div>
+              <div class="mt-3 mx-auto w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+                <img src="${userPhotos[0]}" alt="Speaker" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE G: 3D CARD DECK (FLOATING STACKED PHOTO CARDS)
+      // =====================================================================
+      if (activePresetKey === "deck3d") {
+        sfx.playWhoosh();
+        const pMain = userPhotos[idx % userPhotos.length];
+        const pLeft = userPhotos[(idx + 1) % userPhotos.length];
+        const pRight = userPhotos[(idx + 2) % userPhotos.length];
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden bg-[#0B0C14]">
+            <img src="${pMain}" alt="Blur Bg" class="w-full h-full object-cover opacity-30 blur-md scale-110" />
+            <!-- Left Back Card -->
+            <div class="absolute top-[20%] left-3 w-36 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-white/40 opacity-75 -rotate-12 shadow-2xl">
+              <img src="${pLeft}" alt="Left Card" class="w-full h-full object-cover" />
+            </div>
+            <!-- Right Back Card -->
+            <div class="absolute top-[20%] right-3 w-36 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-white/40 opacity-75 rotate-12 shadow-2xl">
+              <img src="${pRight}" alt="Right Card" class="w-full h-full object-cover" />
+            </div>
+            <!-- Center Hero 3D Card -->
+            <div class="absolute top-[16%] left-1/2 -translate-x-1/2 w-52 aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white shadow-[0_25px_60px_rgba(0,0,0,0.9)] anim-3d-float z-20">
+              <img src="${pMain}" alt="Center Card" class="w-full h-full object-cover" />
+              <div class="absolute bottom-2 inset-x-2 bg-black/75 backdrop-blur-md rounded-xl px-2.5 py-1 text-center text-[10px] font-extrabold text-white">
+                ${ch.shortTitle}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE H: 35MM FILM STRIP (CINEMA SPROCKETS + DUAL REEL FRAMES)
+      // =====================================================================
+      if (activePresetKey === "filmstrip") {
+        sfx.playPop(610);
+        const f1 = userPhotos[idx % userPhotos.length];
+        const f2 = userPhotos[(idx + 1) % userPhotos.length];
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full bg-[#11100E] pt-14 pb-32 px-5 flex flex-col justify-center gap-3">
+            <!-- Film Sprocket Borders -->
+            <div class="absolute inset-y-0 left-1.5 w-2.5 flex flex-col justify-around py-4 opacity-50">
+              ${Array.from({ length: 14 }).map(() => `<span class="w-2 h-3 rounded-xs bg-amber-200/80 block"></span>`).join("")}
+            </div>
+            <div class="absolute inset-y-0 right-1.5 w-2.5 flex flex-col justify-around py-4 opacity-50">
+              ${Array.from({ length: 14 }).map(() => `<span class="w-2 h-3 rounded-xs bg-amber-200/80 block"></span>`).join("")}
+            </div>
+
+            <div class="relative flex-1 rounded-xl overflow-hidden border-2 border-amber-500/50 shadow-xl anim-spring">
+              <img src="${f1}" alt="Frame A" class="w-full h-full object-cover contrast-110 sepia-[0.15]" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 bg-black/80 text-amber-400 font-mono-tech text-[10px] font-bold">
+                KODAK 5219 • 0${idx + 1}A
+              </span>
+            </div>
+            <div class="relative flex-1 rounded-xl overflow-hidden border-2 border-amber-500/50 shadow-xl anim-spring" style="animation-delay: 0.1s;">
+              <img src="${f2}" alt="Frame B" class="w-full h-full object-cover contrast-110 sepia-[0.15]" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 bg-black/80 text-amber-400 font-mono-tech text-[10px] font-bold">
+                OSH CINEMA • 0${idx + 1}B
+              </span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // =====================================================================
+      // STYLE A (DEFAULT): TALKING HEAD + MOTION GRAPHICS (FULL 6 SCENES)
+      // =====================================================================
+      if (idx === 0) {
+        // SCENE 1: HOOK
+        sfx.playWhoosh();
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img src="${userPhotos[1]}" alt="Wedding Shoot" class="w-full h-full object-cover brightness-95 ken-burns" />
+            <div class="absolute top-16 inset-x-4 flex justify-between items-center z-20 anim-spring">
+              <span class="px-3 py-1 rounded-full bg-[#FF2A3C] text-white text-[11px] font-black tracking-wide shadow-lg">
+                ● REC • 4K 60FPS
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/15 font-mono-tech text-[11px] text-white">
+                00:00:04:12
+              </span>
+            </div>
+            <!-- Floating Picture-in-Picture Preview Card -->
+            <div class="absolute top-28 right-4 w-28 aspect-[9/16] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl anim-sticker" style="--rot: 4deg;">
+              <img src="${userPhotos[0]}" alt="Clip" class="w-full h-full object-cover" />
+              <div class="absolute bottom-1.5 inset-x-1.5 bg-black/70 rounded px-1.5 py-0.5 text-[9px] font-bold text-center text-white">
+                КАДР #01
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (idx === 1) {
+        // SCENE 2: INTRODUCTION — CUTOUT STICKER PORTRAIT + 3 TAG STICKERS
+        sfx.playPop(620);
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img src="${userPhotos[1]}" alt="Background Shoot" class="w-full h-full object-cover brightness-90 scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/75"></div>
+
+            <!-- Cutout Sticker Portrait with White Border -->
+            <div class="absolute top-[15%] left-5 w-[47%] aspect-[3/4] cutout-sticker-card ${softCutoutMode ? "soft-mode" : ""} anim-spring z-20">
+              <img src="${userPhotos[0]}" alt="Cutout Portrait" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- 3 Tag Stickers -->
+            <div class="absolute top-[22%] right-3.5 w-[47%] flex flex-col gap-2.5 z-30">
+              <div class="anim-sticker px-3 py-2 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-extrabold shadow-xl border border-white/40" style="--rot: -2deg; animation-delay: 0.05s;">
+                🎥 Свадебный видеограф
+              </div>
+              <div class="anim-sticker px-3 py-2 rounded-2xl bg-gradient-to-r from-[#FF2A3C] to-rose-600 text-white text-xs font-extrabold shadow-xl border border-white/40" style="--rot: 2deg; animation-delay: 0.18s;">
+                📍 Ош, Кыргызстан
+              </div>
+              <div class="anim-sticker px-3 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-black shadow-xl border border-white/60" style="--rot: -1.5deg; animation-delay: 0.32s;">
+                ⭐ 8+ лет съёмки
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (idx === 2) {
+        // SCENE 3: "КАК БЫЛО РАНЬШЕ" — SPLIT SCREEN + FLIPPING CALENDAR + 12% EXPORT BAR
+        sfx.playBassDrop();
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <!-- Split-screen outdoor photos clearly visible -->
+            <div class="grid grid-cols-2 w-full h-full">
+              <img src="${userPhotos[2]}" alt="Meadow" class="w-full h-full object-cover brightness-95 border-r border-white/30" />
+              <img src="${userPhotos[3]}" alt="Location" class="w-full h-full object-cover brightness-90" />
+            </div>
+            <div class="absolute inset-0 bg-black/25"></div>
+
+            <!-- Top Warning Badge -->
+            <div class="absolute top-16 left-4 z-20 anim-spring">
+              <div class="px-3.5 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-red-500/50 text-white font-display font-black text-xs tracking-wide flex items-center gap-2 shadow-xl">
+                <span class="text-amber-400">⚠️</span>
+                <span>КАК БЫЛО РАНЬШЕ</span>
+              </div>
+            </div>
+
+            <!-- Flipping Calendar Counter Widget -->
+            <div class="absolute top-28 right-5 z-20 anim-sticker" style="--rot: 3deg;">
+              <div class="w-28 bg-white rounded-2xl shadow-2xl overflow-hidden border-2 border-white">
+                <div class="bg-[#FF2A3C] text-white text-[10px] font-black text-center py-1 tracking-wider">
+                  КҮНДӨР ӨТҮП...
+                </div>
+                <div class="relative h-20 flex flex-col items-center justify-center bg-slate-50 text-slate-900">
+                  <span id="calendarDayCounter" class="font-display font-black text-3xl leading-none">14</span>
+                  <span class="text-[10px] font-bold text-slate-500 mt-0.5">күн монтаж</span>
+                  <!-- Animated tearing page -->
+                  <div class="calendar-leaf-anim absolute inset-0 bg-white flex flex-col items-center justify-center border-t border-slate-200">
+                    <span class="font-display font-black text-2xl text-[#FF2A3C]">07</span>
+                    <span class="text-[9px] font-bold text-slate-400">КҮН</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slow Export Progress Bar Card -->
+            <div class="absolute top-[52%] inset-x-4 z-20 anim-spring">
+              <div class="bg-[#12141C]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-3.5 shadow-2xl">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <div class="flex items-center gap-2 text-white font-bold">
+                    <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-amber-400 border-t-transparent animate-spin"></span>
+                    <span>Экспорт видео (4K)...</span>
+                  </div>
+                  <span id="exportPercentLabel" class="font-mono-tech font-extrabold text-amber-400">12%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="exportProgressFill" class="h-full bg-gradient-to-r from-[#FF2A3C] to-amber-400 rounded-full transition-all duration-300" style="width: 12%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-mono-tech text-slate-400 mt-1.5">
+                  <span>Файл: Svadba_Osh_Final.mp4</span>
+                  <span>Калды: 4 ч 35 мин</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (idx === 3) {
+        // SCENE 4: "АЗЫР КАНДАЙ" — CLAUDE AI UI MOCKUP + READY MONTAGE TIMELINE
+        sfx.playPop(780);
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img src="${userPhotos[1]}" alt="Background" class="w-full h-full object-cover brightness-75 blur-[1px]" />
+            <div class="absolute inset-0 bg-black/35"></div>
+
+            <!-- Claude AI Window Mockup -->
+            <div class="absolute top-[16%] inset-x-3.5 z-20 anim-spring">
+              <div class="bg-[#191919]/95 backdrop-blur-2xl border border-white/15 rounded-3xl p-4 shadow-2xl space-y-3">
+                <!-- Window Header -->
+                <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-[#D97757] text-white font-black text-xs flex items-center justify-center shadow">
+                      ✳
+                    </span>
+                    <span class="text-xs font-extrabold text-white">Claude AI • Видео-ассистент</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono-tech font-bold">
+                    ● ONLINE
+                  </span>
+                </div>
+
+                <!-- Typed User Prompt -->
+                <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-2.5">
+                  <div class="text-[10px] text-slate-400 font-semibold mb-1">Суроо-талап (Prompt):</div>
+                  <div class="text-xs font-semibold text-white min-h-[34px]">
+                    <span id="claudePromptTyped"></span><span class="typing-cursor"></span>
+                  </div>
+                </div>
+
+                <!-- Generated Montage Timeline Result -->
+                <div id="claudeMontageResult" class="transition-all duration-500 bg-gradient-to-br from-[#23252F] to-[#15171E] border border-[#D97757]/40 rounded-2xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-emerald-400 flex items-center gap-1">
+                      ✅ Даяр монтаж планы (Full HD / 4K)
+                    </span>
+                    <span class="text-[10px] font-mono-tech text-slate-400">00:40.00</span>
+                  </div>
+
+                  <!-- Multi-track NLE Timeline Visual -->
+                  <div class="flex items-center gap-2.5">
+                    <img src="${userPhotos[1]}" alt="Preview" class="w-16 h-12 rounded-xl object-cover border border-white/25 shrink-0" />
+                    <div class="flex-1 space-y-1.5 overflow-hidden">
+                      <div class="h-2.5 rounded bg-purple-500/40 border border-purple-400/50 w-full"></div>
+                      <div class="grid grid-cols-4 gap-1 h-4">
+                        <img src="${userPhotos[0]}" class="w-full h-full object-cover rounded" />
+                        <img src="${userPhotos[1]}" class="w-full h-full object-cover rounded" />
+                        <img src="${userPhotos[2]}" class="w-full h-full object-cover rounded" />
+                        <img src="${userPhotos[3]}" class="w-full h-full object-cover rounded" />
+                      </div>
+                      <div class="h-2 rounded bg-emerald-500/45 border border-emerald-400/50 w-11/12"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (idx === 4) {
+        // SCENE 5: PROOF — INTERACTIVE BEFORE / AFTER COMPARISON SLIDER
+        sfx.playWhoosh();
+        motionStage.innerHTML = `
+          <div id="beforeAfterBox" class="relative w-full h-full overflow-hidden select-none">
+            <!-- AFTER LAYER (FULL RIGHT) -->
+            <img src="${userPhotos[1]}" alt="Азыр" class="absolute inset-0 w-full h-full object-cover brightness-105 contrast-105" />
+
+            <!-- BEFORE LAYER (CLIPPED LEFT) -->
+            <div id="beforeClipLayer" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 ${100 - splitPercent}% 0 0);">
+              <img src="${userPhotos[2]}" alt="Мурун" class="w-full h-full object-cover grayscale contrast-90 brightness-85" />
+            </div>
+
+            <!-- Top Comparison Labels -->
+            <div class="absolute top-16 inset-x-4 z-30 flex justify-between pointer-events-none">
+              <span class="px-3 py-1 rounded-full bg-black/75 border border-white/20 text-slate-200 text-[11px] font-extrabold">
+                МУРУН • 14 күн
+              </span>
+              <span class="px-3 py-1 rounded-full bg-[#FF2A3C] text-white text-[11px] font-extrabold shadow-lg">
+                АЗЫР • 1 күн ⚡
+              </span>
+            </div>
+
+            <!-- Vertical Divider Line & Handle -->
+            <div id="splitDividerLine" class="absolute top-0 bottom-0 z-30 w-0.5 bg-white shadow-[0_0_15px_rgba(255,255,255,0.9)] pointer-events-none" style="left: ${splitPercent}%;">
+              <div class="absolute top-[42%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-slate-950 font-black text-xs flex items-center justify-center shadow-2xl border-2 border-[#FF2A3C]">
+                ⇄
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Attach interactive drag/touch for Before/After comparison
+        const box = document.getElementById("beforeAfterBox");
+        if (box) {
+          const updateSplit = (clientX) => {
+            const rect = box.getBoundingClientRect();
+            const pct = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+            splitPercent = pct;
+            const clip = document.getElementById("beforeClipLayer");
+            const line = document.getElementById("splitDividerLine");
+            if (clip) clip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+            if (line) line.style.left = `${pct}%`;
+          };
+          box.addEventListener("pointermove", (e) => {
+            if (e.buttons === 1 || e.pointerType === "touch") updateSplit(e.clientX);
+          });
+          box.addEventListener("pointerdown", (e) => updateSplit(e.clientX));
+        }
+      } else if (idx === 5) {
+        // SCENE 6: CTA SCREEN — INSTAGRAM PROFILE + "НАПИСАТЬ" & "ЖДУ В DIRECT!"
+        sfx.playPop(840);
+        motionStage.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img src="${userPhotos[0]}" alt="Background" class="w-full h-full object-cover brightness-40 blur-sm scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-[#0D0F16]/85 to-black/95"></div>
+
+            <!-- Instagram Profile CTA Card -->
+            <div class="absolute top-[17%] inset-x-4 z-20 anim-spring">
+              <div class="bg-[#161822]/95 backdrop-blur-2xl border border-white/15 rounded-3xl p-4 shadow-2xl space-y-3.5">
+                <div class="flex items-center gap-3.5">
+                  <div class="p-0.5 rounded-full bg-gradient-to-tr from-amber-400 via-[#FF2A3C] to-purple-600 shrink-0">
+                    <img src="${userPhotos[0]}" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-[#161822]" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-black text-white truncate">${customHandle}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Свадебный видеограф • Ош</div>
+                    <div class="flex gap-3 mt-1.5 text-[11px] font-bold text-white">
+                      <span>248 публикаций</span>
+                      <span>8+ лет опыта</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Buttons: "Написать" & "Жду в Direct!" -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button class="py-2.5 px-3 rounded-xl bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
+                    <span>💬</span>
+                    <span>Написать</span>
+                  </button>
+                  <button class="relative py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FF2A3C] to-[#E11D48] text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#FF2A3C]/45 animate-pulse">
+                    <span>✈️</span>
+                    <span>Жду в Direct!</span>
+                    <span class="absolute -top-2 -right-1.5 w-5 h-5 rounded-full bg-white text-[#FF2A3C] font-black text-[10px] flex items-center justify-center shadow">
+                      1
+                    </span>
+                  </button>
+                </div>
+
+                <div class="bg-white/[0.05] border border-white/10 rounded-xl px-3 py-2 text-center text-[11px] text-slate-300 font-semibold">
+                  Комментарийге <span class="text-[#FF2A3C] font-black">«+»</span> жазыңыз — гайд жиберем!
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. REAL-TIME SUB-ANIMATIONS (KARAOKE WORDS, PROGRESS BARS, TYPING)
+    // =========================================================================
+    function updateFrame(t) {
+      const chIdx = CHAPTERS.findIndex((c) => t >= c.start && t < c.end);
+      const safeIdx = chIdx === -1 ? CHAPTERS.length - 1 : chIdx;
+      const ch = CHAPTERS[safeIdx];
+
+      renderScene(safeIdx, false);
+      triggerVoiceForChapter(safeIdx);
+
+      // Update Top 6 Story Bars
+      CHAPTERS.forEach((c, i) => {
+        const fillEl = document.getElementById(`topBarFill_${i}`);
+        if (!fillEl) return;
+        if (i < safeIdx) {
+          fillEl.style.width = "100%";
+        } else if (i > safeIdx) {
+          fillEl.style.width = "0%";
+        } else {
+          const pct = ((t - c.start) / (c.end - c.start)) * 100;
+          fillEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        }
+      });
+
+      // Update Karaoke Captions
+      const chapterProgress = Math.max(0, Math.min(0.999, (t - ch.start) / (ch.end - ch.start)));
+      const activeWordIndex = Math.floor(chapterProgress * ch.words.length);
+
+      karaokeStage.innerHTML = ch.words
+        .map((w, i) => {
+          let cls = "k-word";
+          if (i === activeWordIndex) cls += " active";
+          else if (i < activeWordIndex) cls += " past";
+          return `<span class="${cls}">${w}</span>`;
+        })
+        .join("");
+
+      // Chapter-specific dynamic counters
+      if (activePresetKey === "broll") {
+        // Rapid B-roll photo cut every 1.4 seconds inside each chapter
+        const cutStep = Math.floor(t / 1.4);
+        if (cutStep !== lastBrollCutIdx) {
+          lastBrollCutIdx = cutStep;
+          const brollImg = document.getElementById("brollMainImg");
+          if (brollImg) {
+            brollImg.src = userPhotos[cutStep % userPhotos.length];
+            brollImg.classList.remove("anim-whip-zoom");
+            void brollImg.offsetWidth;
+            brollImg.classList.add("anim-whip-zoom");
+          }
+        }
+      } else if (activePresetKey === "talking" && safeIdx === 2) {
+        const dayEl = document.getElementById("calendarDayCounter");
+        const pctEl = document.getElementById("exportPercentLabel");
+        const barEl = document.getElementById("exportProgressFill");
+        const dayNum = Math.max(1, Math.round(14 - chapterProgress * 12));
+        const expPct = Math.round(8 + chapterProgress * 11);
+        if (dayEl) dayEl.textContent = String(dayNum).padStart(2, "0");
+        if (pctEl) pctEl.textContent = `${expPct}%`;
+        if (barEl) barEl.style.width = `${expPct}%`;
+      } else if (activePresetKey === "talking" && safeIdx === 3) {
+        const typedEl = document.getElementById("claudePromptTyped");
+        const fullPrompt = "Ош шаарындагы той видеосуна 40 секунддук динамикалуу Reels сценарийи жана монтаж планын түзүп бер...";
+        if (typedEl) {
+          const charCount = Math.min(fullPrompt.length, Math.floor(chapterProgress * 1.45 * fullPrompt.length));
+          typedEl.textContent = fullPrompt.slice(0, charCount);
+        }
+      }
+
+      // Update Timecodes & Scrubber
+      const secInt = Math.floor(t);
+      const tenths = Math.floor((t - secInt) * 10);
+      const secFormatted = String(secInt).padStart(2, "0");
+      timecodeHud.textContent = `00:${secFormatted} / 00:40`;
+      scrubberCurrent.textContent = `00:${secFormatted}.${tenths}`;
+      timelineScrubber.value = t.toFixed(2);
+    }
+
+    function animationLoop(ts) {
+      if (lastFrameTs !== null && isPlaying) {
+        const dt = ((ts - lastFrameTs) / 1000) * playbackSpeed;
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = 0;
+        }
+        updateFrame(currentTime);
+      }
+      lastFrameTs = ts;
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE STUDIO CONTROLS, PRESETS & FILE UPLOADS
+    // =========================================================================
+    function initStudio() {
+      refreshAvatarsAndThumbnails();
+
+      // Montage Style & Color Preset Buttons
+      if (presetSwitcherGrid) {
+        presetSwitcherGrid.innerHTML = MONTAGE_PRESETS.map(
+          (p) => `
+            <button
+              data-preset="${p.key}"
+              class="preset-btn text-left p-2.5 rounded-xl border ${p.key === activePresetKey ? "border-white bg-white/[0.14]" : "border-white/10 bg-white/[0.04]"} hover:bg-white/[0.1] transition cursor-pointer"
+            >
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${p.dot} shrink-0"></span>
+                <span class="text-xs font-extrabold text-white truncate">${p.name}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-0.5 truncate">${p.tag}</div>
+            </button>
+          `
+        ).join("");
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyMontagePreset(btn.dataset.preset));
+        });
+      }
+
+      // Top 6 story/reel segment bars
+      topProgressGrid.innerHTML = CHAPTERS.map(
+        (_, i) => `
+          <div class="h-1 rounded-full bg-white/25 overflow-hidden">
+            <div id="topBarFill_${i}" class="h-full bg-white rounded-full" style="width: 0%;"></div>
+          </div>
+        `
+      ).join("");
+
+      // 6-Chapter Quick Navigation Buttons
+      chapterGrid.innerHTML = CHAPTERS.map(
+        (c, i) => `
+          <button
+            data-idx="${i}"
+            class="chapter-nav-btn text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] transition cursor-pointer"
+          >
+            <div class="text-xs font-extrabold text-white">${c.shortTitle}</div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${c.words.slice(0, 5).join(" ")}...</div>
+          </button>
+        `
+      ).join("");
+
+      document.querySelectorAll(".chapter-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          currentTime = CHAPTERS[idx].start + 0.05;
+          updateFrame(currentTime);
+        });
+      });
+
+      // Play / Pause Toggle
+      const togglePlayState = () => {
+        isPlaying = !isPlaying;
+        playPauseBtn.textContent = isPlaying ? "⏸ Тыныгуу" : "▶ Ойнотуу";
+        if (!isPlaying) {
+          activeVoicePlayer.pause();
+        } else if (voiceAutoSync && voiceAudioCache[activeChapterIdx]) {
+          activeVoicePlayer.playbackRate = playbackSpeed;
+          activeVoicePlayer.play().catch(() => {});
+        }
+      };
+
+      playPauseBtn.addEventListener("click", togglePlayState);
+      tapPlayOverlay.addEventListener("click", togglePlayState);
+
+      restartBtn.addEventListener("click", () => {
+        currentTime = 0;
+        isPlaying = true;
+        currentPlayingVoiceIdx = -1;
+        activeVoicePlayer.pause();
+        playPauseBtn.textContent = "⏸ Тыныгуу";
+        updateFrame(0);
+      });
+
+      // Timeline Scrubber
+      timelineScrubber.addEventListener("input", (e) => {
+        currentTime = parseFloat(e.target.value);
+        currentPlayingVoiceIdx = -1;
+        activeVoicePlayer.pause();
+        updateFrame(currentTime);
+      });
+
+      // Speed Controls
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playbackSpeed = parseFloat(btn.dataset.speed);
+          activeVoicePlayer.playbackRate = playbackSpeed;
+          document.querySelectorAll(".speed-btn").forEach((b) => {
+            b.classList.remove("bg-white/15", "text-white");
+            b.classList.add("text-slate-400");
+          });
+          btn.classList.add("bg-white/15", "text-white");
+          btn.classList.remove("text-slate-400");
+        });
+      });
+
+      // ElevenLabs Voiceover Controls
+      try {
+        const savedKey = localStorage.getItem("elevenlabs_api_key_v1");
+        const savedVoice = localStorage.getItem("elevenlabs_voice_id_v1");
+        if (savedKey && elevenApiKeyInput) elevenApiKeyInput.value = savedKey;
+        if (savedVoice && elevenVoiceIdInput) elevenVoiceIdInput.value = savedVoice;
+        if (savedKey) setElevenStatus("Ачкыч сакталган", "ok");
+      } catch (e) {}
+
+      if (generateVoiceoverBtn) {
+        generateVoiceoverBtn.addEventListener("click", generateAllVoiceovers);
+      }
+
+      if (voiceAutoSyncBtn) {
+        voiceAutoSyncBtn.addEventListener("click", () => {
+          voiceAutoSync = !voiceAutoSync;
+          voiceAutoSyncBtn.textContent = voiceAutoSync ? "🔗 Синхрон: Күйүк" : "⛓️‍💥 Синхрон: Өчүк";
+          voiceAutoSyncBtn.classList.toggle("bg-emerald-500/15", voiceAutoSync);
+          voiceAutoSyncBtn.classList.toggle("border-emerald-500/35", voiceAutoSync);
+          voiceAutoSyncBtn.classList.toggle("text-emerald-300", voiceAutoSync);
+          voiceAutoSyncBtn.classList.toggle("bg-white/10", !voiceAutoSync);
+          voiceAutoSyncBtn.classList.toggle("border-white/15", !voiceAutoSync);
+          voiceAutoSyncBtn.classList.toggle("text-slate-400", !voiceAutoSync);
+          if (!voiceAutoSync) {
+            activeVoicePlayer.pause();
+          } else if (isPlaying) {
+            currentPlayingVoiceIdx = -1;
+            triggerVoiceForChapter(activeChapterIdx === -1 ? 0 : activeChapterIdx);
+          }
+        });
+      }
+
+      // SFX Toggle
+      sfxToggleBtn.addEventListener("click", () => {
+        sfx.enabled = !sfx.enabled;
+        sfxToggleBtn.textContent = sfx.enabled ? "🔊 SFX Күйүк" : "🔇 SFX Өчүк";
+        sfxToggleBtn.classList.toggle("bg-emerald-500/15", sfx.enabled);
+        sfxToggleBtn.classList.toggle("border-emerald-500/35", sfx.enabled);
+        sfxToggleBtn.classList.toggle("text-emerald-300", sfx.enabled);
+        sfxToggleBtn.classList.toggle("bg-white/10", !sfx.enabled);
+        sfxToggleBtn.classList.toggle("border-white/15", !sfx.enabled);
+        sfxToggleBtn.classList.toggle("text-slate-400", !sfx.enabled);
+        if (sfx.enabled) sfx.playPop(720);
+      });
+
+      // Clean Screen Recording Mode Toggle
+      const setCleanMode = (enable) => {
+        cleanScreenActive = enable;
+        document.body.classList.toggle("clean-record-mode", cleanScreenActive);
+        exitCleanBtn.classList.toggle("hidden", !cleanScreenActive);
+      };
+
+      cleanScreenBtn.addEventListener("click", () => setCleanMode(true));
+      exitCleanBtn.addEventListener("click", () => setCleanMode(false));
+
+      // Single Slot Photo Upload (kept for compatibility)
+      document.querySelectorAll(".slot-file-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          const slot = Number(input.dataset.slot);
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            userPhotos[slot] = ev.target.result;
+            refreshAvatarsAndThumbnails();
+            sfx.playPop(680);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Unlimited Multi-Photo Batch Upload
+      multiPhotoInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let loaded = 0;
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            userPhotos.push(ev.target.result);
+            loaded++;
+            if (loaded === files.length) {
+              refreshAvatarsAndThumbnails();
+              sfx.playPop(760);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        multiPhotoInput.value = "";
+      });
+
+      if (clearExtraPhotosBtn) {
+        clearExtraPhotosBtn.addEventListener("click", () => {
+          userPhotos.length = 0;
+          userPhotos.push(
+            createStudioSampleImage(0),
+            createStudioSampleImage(1),
+            createStudioSampleImage(2),
+            createStudioSampleImage(3)
+          );
+          sfx.playWhoosh();
+          refreshAvatarsAndThumbnails();
+        });
+      }
+
+      // Sticker Cutout Shape Toggle
+      cutoutStyleBtn.addEventListener("click", () => {
+        softCutoutMode = !softCutoutMode;
+        cutoutStyleBtn.textContent = softCutoutMode ? "⚪ Тегерек ак контур" : "⬜ Бүтүн ак контур";
+        renderScene(activeChapterIdx, true);
+      });
+
+      // Custom Handle Input
+      handleInput.addEventListener("input", (e) => {
+        customHandle = e.target.value.trim() || "@videographer_osh";
+        hudHandleText.textContent = customHandle;
+        if (activeChapterIdx === 5) renderScene(5, true);
+      });
+
+      // Start initial render & animation loop
+      updateFrame(0);
+      requestAnimationFrame(animationLoop);
+    }
+
+    window.addEventListener("load", initStudio);
+  </script>
+</body>
+</html>
